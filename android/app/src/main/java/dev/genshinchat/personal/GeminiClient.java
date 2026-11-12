@@ -30,7 +30,7 @@ final class GeminiClient {
             // Provider error bodies may echo input or credentials. Never cross the JS bridge or log them.
             if (status != 200) {
                 String code = GeminiProtocol.error(status);
-                if (status == 400 && connection.getErrorStream() != null) {
+                if ((status == 400 || status == 401 || status == 403) && connection.getErrorStream() != null) {
                     try (InputStream input = connection.getErrorStream()) {
                         code = GeminiProtocol.error(status, new String(PrivateJsonStore.readBounded(input, 65536), StandardCharsets.UTF_8));
                     } catch (IOException ignored) { /* Keep safe fallback. */ }

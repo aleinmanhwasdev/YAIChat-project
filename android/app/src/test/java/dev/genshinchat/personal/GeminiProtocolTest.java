@@ -44,12 +44,19 @@ public class GeminiProtocolTest {
         }
     }
     @Test public void mapsErrorsWithoutProviderErrorBodies() {
-        assertEquals("SERVICE",GeminiProtocol.error(400)); assertEquals("INVALID_KEY",GeminiProtocol.error(403));
+        assertEquals("SERVICE",GeminiProtocol.error(400)); assertEquals("PERMISSION_DENIED",GeminiProtocol.error(403));
         assertEquals("QUOTA",GeminiProtocol.error(429)); assertEquals("MODEL_UNAVAILABLE",GeminiProtocol.error(404));
         assertEquals("TIMEOUT",GeminiProtocol.error(504)); assertEquals("SERVICE",GeminiProtocol.error(503));
     }
     @Test public void recognizesInvalidKeyWithoutReturningRawError() {
         assertEquals("INVALID_KEY", GeminiProtocol.error(400,"{\"error\":{\"details\":[{\"reason\":\"API_KEY_INVALID\"}]}}"));
         assertEquals("SERVICE", GeminiProtocol.error(400,"not-json"));
+    }
+    @Test public void distinguishesGoogleCredentialRejectionFromInsufficientPermissions() {
+        assertEquals("INVALID_KEY", GeminiProtocol.error(401));
+        assertEquals("INVALID_KEY", GeminiProtocol.error(403,"{\"error\":{\"message\":\"fictitious-sensitive-body\",\"details\":[{\"reason\":\"API_KEY_INVALID\"}]}}"));
+        assertEquals("INVALID_KEY", GeminiProtocol.error(400,"{\"error\":{\"details\":[{\"reason\":\"API_KEY_EXPIRED\"}]}}"));
+        assertEquals("PERMISSION_DENIED", GeminiProtocol.error(403,"{\"error\":{\"message\":\"fictitious-sensitive-body\",\"details\":[{\"reason\":\"API_KEY_SERVICE_BLOCKED\"}]}}"));
+        assertEquals("PERMISSION_DENIED", GeminiProtocol.error(403,"unparseable-fictitious-sensitive-body"));
     }
 }

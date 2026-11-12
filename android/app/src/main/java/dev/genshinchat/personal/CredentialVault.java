@@ -24,7 +24,7 @@ final class CredentialVault {
         String ignored = get(); return !ignored.isEmpty();
     }
     synchronized void save(String value) throws Exception {
-        if (value == null || !value.matches("[A-Za-z0-9_-]{20,256}")) throw new GeminiProtocol.Failure("INVALID_KEY");
+        CredentialFormat.validate(value);
         KeyStore ks = store();
         SecretKey secret = (SecretKey) ks.getKey(alias, null);
         if (secret == null) {
@@ -47,7 +47,7 @@ final class CredentialVault {
     synchronized String get() throws Exception {
         if (!file.exists() && !new File(file.getPath() + ".bak").exists()) throw new GeminiProtocol.Failure("NO_KEY");
         byte[] data;
-        try (InputStream input = new AtomicFile(file).openRead()) { data = PrivateJsonStore.readBounded(input, 2048); }
+        try (InputStream input = new AtomicFile(file).openRead()) { data = PrivateJsonStore.readBounded(input, CredentialFormat.MAX_LENGTH + 30); }
         if (data.length < 30 || data[0] != 1 || data[1] != 12) throw new IOException("STORAGE");
         SecretKey key = (SecretKey) store().getKey(alias, null);
         if (key == null) throw new IOException("STORAGE");

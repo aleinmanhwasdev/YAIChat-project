@@ -5,7 +5,7 @@ export type AvatarName = 'flower' | 'leaf' | 'spark' | 'heart' | 'sun';
 export type Profile = { schemaVersion: 1; name: string; chatName: string; avatar: AvatarName };
 export type Settings = { schemaVersion: 1; compact: boolean; decorations: boolean };
 export const defaultSettings: Settings = { schemaVersion: 1, compact: false, decorations: true };
-export type ErrorCode = 'NO_KEY' | 'INVALID_KEY' | 'OFFLINE' | 'QUOTA' | 'MODEL_UNAVAILABLE' | 'TIMEOUT' | 'BLOCKED' | 'SERVICE' | 'UNSUPPORTED' | 'STORAGE' | 'BUSY';
+export type ErrorCode = 'NO_KEY' | 'KEY_FORMAT' | 'INVALID_KEY' | 'PERMISSION_DENIED' | 'OFFLINE' | 'QUOTA' | 'MODEL_UNAVAILABLE' | 'TIMEOUT' | 'BLOCKED' | 'SERVICE' | 'UNSUPPORTED' | 'STORAGE' | 'BUSY';
 export type Source = { title: string; uri: string };
 export type Message = {
   id: string;

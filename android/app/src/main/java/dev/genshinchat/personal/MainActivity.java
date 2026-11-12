@@ -6,7 +6,6 @@ public class MainActivity extends BridgeActivity {
     @Override public void onCreate(android.os.Bundle state) {
         registerPlugin(GenshinNativePlugin.class);
         super.onCreate(state);
-        getWindow().setFlags(android.view.WindowManager.LayoutParams.FLAG_SECURE, android.view.WindowManager.LayoutParams.FLAG_SECURE);
         // BridgeActivity can show its native fallback when no WebView is installed.
         if (getBridge() == null) return;
         getBridge().setWebViewClient(new RestrictedWebViewClient(getBridge()));

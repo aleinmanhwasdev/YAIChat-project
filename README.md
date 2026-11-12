@@ -1,5 +1,7 @@
 # Genshin Chat · 0.0.1-seguridad.3
 
+> **Rama de pruebas `testing/pre-release`:** esta rama incorpora las correcciones funcionales de `0.0.1-pruebas.4-debug`. El APK debug instalable, su checksum y las instrucciones de instalación paralela están en [testing/pre-release/README.md](testing/pre-release/README.md). La rama `main` conserva la entrega `0.0.1-seguridad.3` descrita a continuación.
+
 Aplicación personal y privada de fans para conversar con Varesa, Yae Miko y Raiden Shogun mediante Gemini. Basada en el prototipo Figma del proyecto. Es un proyecto **no oficial**, sin afiliación a HoYoverse; los personajes y las ilustraciones pertenecen a sus respectivos titulares. Véase [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 Versión Android: **0.0.1-seguridad.3**, `versionCode=3`, paquete `dev.genshinchat.personal`. Incluye las personalidades detalladas y las correcciones de seguridad de la fase 3. La versión base de `package.json` sigue siendo `0.0.1`.

@@ -22,18 +22,20 @@ final class GeminiProtocol {
             .put("contents", contents).put("generationConfig", new JSONObject().put("maxOutputTokens", 8192));
     }
     static String error(int status) {
-        if (status == 401 || status == 403) return "INVALID_KEY";
+        if (status == 401) return "INVALID_KEY";
+        if (status == 403) return "PERMISSION_DENIED";
         if (status == 404 || status == 410) return "MODEL_UNAVAILABLE";
         if (status == 408 || status == 504) return "TIMEOUT";
         if (status == 429) return "QUOTA";
         return "SERVICE";
     }
     static String error(int status, String body) {
-        if (status == 400) {
+        if (status == 400 || status == 401 || status == 403) {
             try {
                 JSONArray details = new JSONObject(body).getJSONObject("error").optJSONArray("details");
                 if (details != null) for (int i = 0; i < details.length(); i++) {
-                    if (details.getJSONObject(i).optString("reason").equals("API_KEY_INVALID")) return "INVALID_KEY";
+                    String reason = details.getJSONObject(i).optString("reason");
+                    if (reason.equals("API_KEY_INVALID") || reason.equals("API_KEY_EXPIRED")) return "INVALID_KEY";
                 }
             } catch (Exception ignored) { /* No untrusted messages are returned. */ }
         }

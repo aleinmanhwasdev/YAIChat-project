@@ -10,7 +10,7 @@ import java.util.*;
 import javax.net.ssl.*;
 import org.json.*;
 
-/** Exercises unchanged production Java sources; HTTPS and Android AtomicFile/vault are fakes. */
+/** Exercises production Java sources; HTTPS and Android AtomicFile/vault are fakes. */
 public final class SecurityHarness {
     static int checks, opens;
     static FakeConnection last;
@@ -69,12 +69,19 @@ public final class SecurityHarness {
         client.generate("audit", contents());
         check(last.getRequestProperty("x-goog-api-key").equals("fictitious-in-flight-credential"), "documented residual: deletion does not cancel a previously captured in-flight credential");
         failure(client, "NO_KEY");
+        String dotted = "AQ.fictitious-authorization.key-" + "x".repeat(300);
+        vault.save(dotted); client.generate("audit", contents());
+        check(last.getRequestProperty("x-goog-api-key").equals(dotted), "dotted long opaque credential reaches the fixed native header unchanged");
+        try { vault.save(" " + dotted); throw new AssertionError(); }
+        catch (GeminiProtocol.Failure error) { check(error.code.equals("KEY_FORMAT"), "local format failure is distinct from Google rejection"); }
+        check(vault.get().equals(dotted), "invalid replacement preserves previously stored fake credential");
         vault.save("fictitious-restored-credential");
         for (int code : new int[]{301,302,307,308,400,401,403,404,408,429,500,504}) {
             status = code; response = "{\"error\":{\"message\":\"fictitious-secret-do-not-expose\"}}";
             before = opens; failure(client, GeminiProtocol.error(code)); check(opens == before+1, "no redirect/retry for HTTP " + code);
         }
         status=400; response="{\"error\":{\"details\":[{\"reason\":\"API_KEY_INVALID\"}],\"message\":\"fictitious-secret\"}}"; failure(client,"INVALID_KEY");
+        status=403; response="{\"error\":{\"details\":[{\"reason\":\"API_KEY_INVALID\"}],\"message\":\"fictitious-secret\"}}"; failure(client,"INVALID_KEY");
         status=200; timeout=true; failure(client,"TIMEOUT"); timeout=false;
         try { PrivateJsonStore.readBounded(new ByteArrayInputStream(new byte[9]),8); throw new AssertionError(); } catch(IOException expected) { check(true,"bounded response reader"); }
         Path temp=Files.createTempDirectory("genshin-audit-");
