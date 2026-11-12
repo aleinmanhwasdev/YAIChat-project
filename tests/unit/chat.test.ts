@@ -16,7 +16,7 @@ describe('real send orchestration with a test-only provider', () => {
     let value = chat; await new ChatService(repo,{generate}).send(chat,profile,'Hola', c => { value = c; });
     expect(value.messages.map(m => m.role)).toEqual(['user','model']); expect((await repo.load('yae',chat.id)).messages).toHaveLength(2);
   });
-  it.each<ErrorCode>(['NO_KEY','INVALID_KEY','OFFLINE','QUOTA','MODEL_UNAVAILABLE','TIMEOUT','BLOCKED','SERVICE','UNSUPPORTED'])('keeps input and shows %s without fake responses', async code => {
+  it.each<ErrorCode>(['NO_KEY','INVALID_KEY','OFFLINE','QUOTA','MODEL_UNAVAILABLE','TIMEOUT','BLOCKED','SERVICE','UNSUPPORTED','SERVICE_UNAVAILABLE','SERVER_TIMEOUT','CONNECT_TIMEOUT','READ_TIMEOUT','DNS_ERROR','TLS_ERROR','JSON_INVALID','EMPTY_RESPONSE','DIAGNOSTIC_ACTIVE'])('keeps input and shows %s without fake responses', async code => {
     const {repo,chat} = await setup(); let value = chat;
     const generate = vi.fn().mockRejectedValue(new AppError(code));
     const svc = new ChatService(repo,{generate}); await svc.send(chat,profile,'Pregunta',c => { value = c; });

@@ -17,6 +17,7 @@ public final class SecurityHarness {
     static int status = 200;
     static String response = "{\"candidates\":[{\"finishReason\":\"STOP\",\"content\":{\"parts\":[{\"text\":\"fixture\"}]}}]}";
     static boolean timeout;
+    static String fault = "";
     static Runnable duringRequest;
     static void check(boolean value, String label) {
         if (!value) throw new AssertionError(label);
@@ -26,7 +27,12 @@ public final class SecurityHarness {
         ByteArrayOutputStream body = new ByteArrayOutputStream();
         boolean disconnected;
         FakeConnection(URL url) { super(url); }
-        public void connect() {}
+        public void connect() throws IOException {
+            if (fault.equals("connect")) throw new SocketTimeoutException("fictitious-sensitive-detail");
+            if (fault.equals("dns")) throw new UnknownHostException("fictitious-sensitive-detail");
+            if (fault.equals("tls")) throw new SSLHandshakeException("fictitious-sensitive-detail");
+            if (fault.equals("network")) throw new ConnectException("fictitious-sensitive-detail");
+        }
         public void disconnect() { disconnected = true; }
         public boolean usingProxy() { return false; }
         public String getCipherSuite() { return "TEST_ONLY"; }
@@ -34,13 +40,16 @@ public final class SecurityHarness {
         public Certificate[] getServerCertificates() { return new Certificate[0]; }
         public Principal getPeerPrincipal() { return null; }
         public Principal getLocalPrincipal() { return null; }
-        public OutputStream getOutputStream() {
+        public OutputStream getOutputStream() throws IOException {
+            if (fault.equals("write")) throw new SocketTimeoutException("fictitious-sensitive-detail");
             if (duringRequest != null) { Runnable action = duringRequest; duringRequest = null; action.run(); }
             return body;
         }
         public int getResponseCode() throws IOException { if (timeout) throw new SocketTimeoutException("fake secret must not escape"); return status; }
-        public InputStream getInputStream() { return new ByteArrayInputStream(response.getBytes(StandardCharsets.UTF_8)); }
-        public InputStream getErrorStream() { return getInputStream(); }
+        public InputStream getInputStream() throws IOException {
+            if (fault.equals("body")) throw new SocketTimeoutException("fictitious-sensitive-detail");
+            return new ByteArrayInputStream(response.getBytes(StandardCharsets.UTF_8)); }
+        public InputStream getErrorStream() { return new ByteArrayInputStream(response.getBytes(StandardCharsets.UTF_8)); }
     }
     static JSONArray contents() throws Exception { return new JSONArray("[{\"role\":\"user\",\"parts\":[{\"text\":\"fixture\"}]}]"); }
     static void failure(GeminiClient client, String expected) throws Exception {
@@ -76,13 +85,14 @@ public final class SecurityHarness {
         catch (GeminiProtocol.Failure error) { check(error.code.equals("KEY_FORMAT"), "local format failure is distinct from Google rejection"); }
         check(vault.get().equals(dotted), "invalid replacement preserves previously stored fake credential");
         vault.save("fictitious-restored-credential");
-        for (int code : new int[]{301,302,307,308,400,401,403,404,408,429,500,504}) {
+        for (int code : new int[]{301,302,307,308,400,401,403,404,408,429,500,503,504}) {
             status = code; response = "{\"error\":{\"message\":\"fictitious-secret-do-not-expose\"}}";
             before = opens; failure(client, GeminiProtocol.error(code)); check(opens == before+1, "no redirect/retry for HTTP " + code);
         }
         status=400; response="{\"error\":{\"details\":[{\"reason\":\"API_KEY_INVALID\"}],\"message\":\"fictitious-secret\"}}"; failure(client,"INVALID_KEY");
         status=403; response="{\"error\":{\"details\":[{\"reason\":\"API_KEY_INVALID\"}],\"message\":\"fictitious-secret\"}}"; failure(client,"INVALID_KEY");
-        status=200; timeout=true; failure(client,"TIMEOUT"); timeout=false;
+        status=200; timeout=true; failure(client,"READ_TIMEOUT"); timeout=false;
+        DiagnosticHarness.run(client);
         try { PrivateJsonStore.readBounded(new ByteArrayInputStream(new byte[9]),8); throw new AssertionError(); } catch(IOException expected) { check(true,"bounded response reader"); }
         Path temp=Files.createTempDirectory("genshin-audit-");
         try {

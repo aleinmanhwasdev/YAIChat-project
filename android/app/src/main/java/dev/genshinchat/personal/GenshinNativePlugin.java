@@ -2,6 +2,11 @@ package dev.genshinchat.personal;
 
 import com.getcapacitor.*;
 import com.getcapacitor.annotation.CapacitorPlugin;
+import android.content.ClipData;
+import android.content.ClipboardManager;
+import android.content.Context;
+import android.os.Build;
+import android.os.PersistableBundle;
 import org.json.*;
 import java.util.*;
 import java.util.concurrent.*;
@@ -41,14 +46,40 @@ public final class GenshinNativePlugin extends Plugin {
         String key = call.getString("key"); call.getData().remove("key"); vault.save(key); return new JSObject();
     }); }
     @PluginMethod public void deleteKey(PluginCall call) { work(call, disk, "STORAGE", () -> { vault.delete(); return new JSObject(); }); }
-    @PluginMethod public void checkConnection(PluginCall call) { work(call, network, "SERVICE", () -> { client.check(); return new JSObject(); }); }
+    @PluginMethod public void checkConnection(PluginCall call) { work(call, network, "SERVICE", () -> {
+        DiagnosticSession session = GeminiDiagnostics.get(getContext()); session.beginNormal();
+        try { client.check(); return new JSObject(); } finally { session.endNormal(); }
+    }); }
     @PluginMethod public void generate(PluginCall call) {
         String id = call.getString("requestId");
         if (id == null || !id.matches("[0-9a-fA-F-]{36}") || !requests.add(id)) { call.reject("BUSY", "BUSY"); return; }
         work(call, network, "SERVICE", () -> {
-            try { return JSObject.fromJSONObject(client.generate(call.getString("systemInstruction"), call.getArray("contents"))); }
-            finally { requests.remove(id); }
+            DiagnosticSession session = null; boolean entered = false;
+            try {
+                session = GeminiDiagnostics.get(getContext()); session.beginNormal(); entered = true;
+                return JSObject.fromJSONObject(client.generate(call.getString("systemInstruction"), call.getArray("contents")));
+            }
+            finally { if (entered) session.endNormal(); requests.remove(id); }
         });
     }
+    @PluginMethod public void diagnosticStatus(PluginCall call) { work(call, disk, "STORAGE", () -> JSObject.fromJSONObject(GeminiDiagnostics.get(getContext()).status())); }
+    @PluginMethod public void startDiagnostics(PluginCall call) { work(call, disk, "STORAGE", () -> {
+        DiagnosticSession session = GeminiDiagnostics.get(getContext()); session.start(); return JSObject.fromJSONObject(session.status());
+    }); }
+    @PluginMethod public void finishDiagnostics(PluginCall call) { work(call, disk, "STORAGE", () -> {
+        DiagnosticSession session = GeminiDiagnostics.get(getContext()); session.finish(); return JSObject.fromJSONObject(session.status());
+    }); }
+    @PluginMethod public void runDiagnostic(PluginCall call) { work(call, network, "STORAGE", () -> {
+        DiagnosticSession session = GeminiDiagnostics.get(getContext());
+        session.run(call.getString("test"), call.getString("systemInstruction"), client);
+        return JSObject.fromJSONObject(session.status());
+    }); }
+    @PluginMethod public void copyDiagnosticReport(PluginCall call) { work(call, disk, "STORAGE", () -> {
+        String report = GeminiDiagnostics.get(getContext()).report();
+        ClipboardManager clipboard = (ClipboardManager)getContext().getSystemService(Context.CLIPBOARD_SERVICE);
+        ClipData clip = ClipData.newPlainText("Diagnóstico Gemini", report);
+        if (Build.VERSION.SDK_INT >= 33) { PersistableBundle extras = new PersistableBundle(); extras.putBoolean("android.content.extra.IS_SENSITIVE", true); clip.getDescription().setExtras(extras); }
+        clipboard.setPrimaryClip(clip); return new JSObject();
+    }); }
     @Override protected void handleOnDestroy() { disk.shutdown(); network.shutdown(); }
 }

@@ -2727,3 +2727,13 @@ input, textarea, select { font-size: 1rem; }
 @media (min-width: 1200px) { .conversation-workspace { grid-template-columns: 250px minmax(0,1fr); } .chat-rail .conversation-info > span { max-width: 165px; } }
 .chat-composer textarea::placeholder { color: #715e6a; }
 .sidebar small, .sidebar-version, .desktop-breadcrumb, .home-footer { color: #715e6a; }
+
+/* Small opt-in diagnostic panel; existing character palettes and layout are retained. */
+.gemini-diagnostics { margin-top: 1.6rem; padding-top: 1.2rem; border-top: 1px solid #e7dce0; }
+.gemini-diagnostics h3 { font-size: 1.05rem; }
+.gemini-diagnostics p { margin: .7rem 0; font-size: .875rem; }
+.diagnostic-actions { display: grid; gap: .7rem; margin: 1rem 0; }
+.diagnostic-results { padding-left: 1.3rem; }
+.diagnostic-results li { margin: .9rem 0; overflow-wrap: anywhere; }
+.diagnostic-results small { display: block; margin-top: .25rem; }
+.diagnostic-report { white-space: pre-wrap; overflow-wrap: anywhere; font-size: .8rem; max-height: 24rem; overflow: auto; }

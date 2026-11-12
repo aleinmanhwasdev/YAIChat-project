@@ -26,3 +26,7 @@ El APK de referencia se identifica mediante su nombre, versión y SHA-256 public
 - [PROVIDER.md](PROVIDER.md): Gemini y límites de verificación.
 - [ENVIRONMENT.md](ENVIRONMENT.md): información específica del entorno cloud original; no es un requisito para compilar en el equipo del propietario.
 - [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md): atribuciones y licencias de recursos.
+
+## Diagnóstico Gemini (rama experimental)
+
+[Informe de diagnóstico](GEMINI_DIAGNOSTICS.md) y [APK independiente, pruebas y límites](../testing/gemini-diagnostics/README.md). Estos resultados locales no sustituyen las verificaciones nativas pendientes ni acreditan una generación REST real.

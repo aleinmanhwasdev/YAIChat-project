@@ -5,7 +5,11 @@ export type AvatarName = 'flower' | 'leaf' | 'spark' | 'heart' | 'sun';
 export type Profile = { schemaVersion: 1; name: string; chatName: string; avatar: AvatarName };
 export type Settings = { schemaVersion: 1; compact: boolean; decorations: boolean };
 export const defaultSettings: Settings = { schemaVersion: 1, compact: false, decorations: true };
-export type ErrorCode = 'NO_KEY' | 'KEY_FORMAT' | 'INVALID_KEY' | 'PERMISSION_DENIED' | 'OFFLINE' | 'QUOTA' | 'MODEL_UNAVAILABLE' | 'TIMEOUT' | 'BLOCKED' | 'SERVICE' | 'UNSUPPORTED' | 'STORAGE' | 'BUSY';
+export type ErrorCode = 'NO_KEY' | 'KEY_FORMAT' | 'INVALID_KEY' | 'PERMISSION_DENIED' | 'OFFLINE' | 'QUOTA' | 'MODEL_UNAVAILABLE' | 'TIMEOUT' | 'BLOCKED' | 'SERVICE' | 'UNSUPPORTED' | 'STORAGE' | 'BUSY'
+  | 'REQUEST_INVALID' | 'HTTP_TIMEOUT' | 'SERVER_TIMEOUT' | 'SERVICE_INTERNAL' | 'SERVICE_UNAVAILABLE'
+  | 'CONNECT_TIMEOUT' | 'WRITE_TIMEOUT' | 'READ_TIMEOUT' | 'DNS_ERROR' | 'TLS_ERROR' | 'NETWORK_ERROR'
+  | 'JSON_INVALID' | 'EMPTY_RESPONSE' | 'RESPONSE_INVALID'
+  | 'DIAGNOSTIC_ACTIVE' | 'DIAGNOSTIC_INACTIVE' | 'DIAGNOSTIC_LIMIT' | 'DIAGNOSTIC_ORDER' | 'DIAGNOSTIC_COOLDOWN';
 export type Source = { title: string; uri: string };
 export type Message = {
   id: string;

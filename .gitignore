@@ -29,7 +29,7 @@ credentials.json
 GenshinChat/
 profile.json
 
-# Deliver binaries through a reviewed Release, never in source commits.
+# Generated binaries are excluded except the explicitly authorized testing APKs.
 *.apk
 *.aab
 *.apks
@@ -51,3 +51,6 @@ android/capacitor-cordova-android-plugins/
 
 # The owner explicitly requested this one debug APK on testing/pre-release.
 !testing/pre-release/GenshinChat-test.apk
+
+# Explicit diagnostic APK requested by the owner on its private testing branch.
+!testing/gemini-diagnostics/GenshinChat-Diagnostic.apk

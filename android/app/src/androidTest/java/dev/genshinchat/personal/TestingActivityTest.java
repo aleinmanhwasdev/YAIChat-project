@@ -20,7 +20,7 @@ public class TestingActivityTest {
     }
     @Test public void ownActivityAllowsCaptureAndResumesWithPrivateWebViewSettings() throws Exception {
         var instrumentation=InstrumentationRegistry.getInstrumentation();
-        assertEquals("dev.genshinchat.personal.testing",instrumentation.getTargetContext().getPackageName());
+        assertEquals("dev.genshinchat.personal.diagnostic",instrumentation.getTargetContext().getPackageName());
         Intent intent=new Intent(instrumentation.getTargetContext(),MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
         MainActivity activity=(MainActivity)instrumentation.startActivitySync(intent);
         try {

@@ -109,7 +109,7 @@ describe('personality instructions sent through the actual Gemini provider', () 
     }
   });
 
-  it.each<ErrorCode>(['INVALID_KEY','QUOTA','TIMEOUT'])('preserves %s and regenerates instructions on retry without duplicate input', async code => {
+  it.each<ErrorCode>(['INVALID_KEY','QUOTA','TIMEOUT','SERVICE_UNAVAILABLE','SERVER_TIMEOUT','CONNECT_TIMEOUT','READ_TIMEOUT','DNS_ERROR','TLS_ERROR','JSON_INVALID','EMPTY_RESPONSE','BLOCKED'])('preserves %s and regenerates instructions on retry without duplicate input', async code => {
     const { repo, service } = await setup(); let chat = await repo.create('yae','general');
     generate.mockRejectedValueOnce({ code });
     await service.send(chat,profile,'Pregunta conservada',c => { chat = c; });
