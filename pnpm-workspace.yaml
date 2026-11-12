@@ -1,0 +1,6 @@
+# The latest compatible parent releases still require Minimatch 10 (GHSA-g3hv-75wg-m249).
+# Limit the security replacement to the three development consumers. See remediation results.
+overrides:
+  'eslint>minimatch': 11.0.1
+  '@eslint/config-array>minimatch': 11.0.1
+  '@typescript-eslint/typescript-estree>minimatch': 11.0.1
