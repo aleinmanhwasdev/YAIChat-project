@@ -30,3 +30,7 @@ El APK de referencia se identifica mediante su nombre, versión y SHA-256 public
 ## Diagnóstico Gemini (rama experimental)
 
 [Informe de diagnóstico](GEMINI_DIAGNOSTICS.md) y [APK independiente, pruebas y límites](../testing/gemini-diagnostics/README.md). Estos resultados locales no sustituyen las verificaciones nativas pendientes ni acreditan una generación REST real.
+
+## Diagnóstico Hydrogen (rama experimental independiente)
+
+[Compatibilidad y resultados](HYDROGEN_DIAGNOSTICS.md) y [APK, identidad, SHA-256 y guía de tablet](../testing/hydrogen-diagnostics/README.md). No se ha comprobado una generación autenticada ni las pruebas instrumentadas Android.

@@ -67,6 +67,9 @@ public final class SecurityHarness {
         vault.save("fictitious-first-credential");
         check(client.generate("audit", contents()).getString("text").equals("fixture"), "success parses safe response");
         check(last.getURL().getHost().equals("generativelanguage.googleapis.com") && last.getURL().getProtocol().equals("https") && last.getURL().getQuery() == null, "fixed HTTPS host, no URL credential");
+        check(last.getURL().getPath().equals("/v1/models/gemini-4-hydrogen:generateContent"), "Hydrogen uses the documented fixed Developer v1 endpoint");
+        JSONObject config = new JSONObject(last.body.toString(StandardCharsets.UTF_8)).getJSONObject("generationConfig");
+        check(config.getJSONObject("thinkingConfig").getString("thinkingLevel").equals("LOW") && config.length() == 2, "Hydrogen LOW without sampling parameters, tools or thinking budget");
         check(last.getRequestProperty("x-goog-api-key").equals("fictitious-first-credential"), "credential only in header");
         check(!last.body.toString(StandardCharsets.UTF_8).contains("fictitious-first"), "request JSON has no API credential");
         check(last.getConnectTimeout() == 15000 && last.getReadTimeout() == 60000 && !last.getInstanceFollowRedirects() && last.disconnected, "timeouts, redirects and disconnect");

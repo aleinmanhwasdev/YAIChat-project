@@ -9,8 +9,39 @@ public class GeminiProtocolTest {
         JSONObject request = GeminiProtocol.request(null, turn("user", "Responde únicamente con la palabra OK"), 1024);
         assertFalse(request.has("systemInstruction")); assertFalse(request.has("tools"));
         assertEquals(1024, request.getJSONObject("generationConfig").getInt("maxOutputTokens"));
-        assertEquals(1, request.getJSONObject("generationConfig").length());
+        JSONObject config = request.getJSONObject("generationConfig");
+        assertEquals(2, config.length());
+        assertEquals("LOW", config.getJSONObject("thinkingConfig").getString("thinkingLevel"));
+        assertEquals(1, config.getJSONObject("thinkingConfig").length());
         assertEquals(8192, GeminiProtocol.request("fixture", turn("user", "fixture")).getJSONObject("generationConfig").getInt("maxOutputTokens"));
+    }
+    @Test public void hydrogenTextExcludesThoughtsSignaturesAndUsageMetadata() throws Exception {
+        JSONObject data = new JSONObject("{\"modelVersion\":\"gemini-4-hydrogen\",\"usageMetadata\":{\"thoughtsTokenCount\":12},\"candidates\":[{\"finishReason\":\"STOP\",\"content\":{\"role\":\"model\",\"parts\":[{\"thought\":true,\"text\":\"PRIVATE_THOUGHT\"},{\"text\":\"¡Hola!\",\"thoughtSignature\":\"PRIVATE_SIGNATURE\"}]}}]}");
+        JSONObject parsed = GeminiProtocol.response(data);
+        assertEquals("¡Hola!", parsed.getString("text"));
+        assertFalse(parsed.toString().contains("PRIVATE_"));
+        assertFalse(parsed.has("usageMetadata"));
+    }
+    @Test public void preservesClosedHydrogenFinishReasonsWithoutContinuingRequests() throws Exception {
+        for (String finish : new String[]{"CONTINUATION", "MISSING_THOUGHT_SIGNATURE", "MALFORMED_FUNCTION_CALL", "UNEXPECTED_TOOL_CALL", "MALFORMED_RESPONSE"}) {
+            JSONObject data = new JSONObject().put("candidates", new JSONArray().put(new JSONObject().put("finishReason", finish)));
+            assertEquals(finish, GeminiProtocol.finish(data));
+            try { GeminiProtocol.response(data); fail(); }
+            catch (GeminiProtocol.Failure error) { assertEquals("RESPONSE_INVALID", error.code); }
+        }
+        assertEquals("OTHER", GeminiProtocol.finish(new JSONObject("{\"candidates\":[{\"finishReason\":\"PRIVATE_UNTRUSTED\"}]}")));
+    }
+    @Test public void diagnosticBudgetRejectsInvalidBoundsAndKeepsVaresaSystemSeparate() throws Exception {
+        for (int tokens : new int[]{0, -1, 8193}) {
+            try { GeminiProtocol.request(null, turn("user", "fixture"), tokens); fail(); }
+            catch (GeminiProtocol.Failure error) { assertEquals("REQUEST_INVALID", error.code); }
+        }
+        JSONObject request = GeminiProtocol.request("STATIC_VARESA_FIXTURE", turn("user", "Hola, Varesa. ¿Cómo estás?"), 1024);
+        assertTrue(request.getJSONObject("systemInstruction").toString().contains("STATIC_VARESA_FIXTURE"));
+        assertFalse(request.getJSONArray("contents").toString().contains("STATIC_VARESA_FIXTURE"));
+        assertFalse(request.toString().contains("temperature"));
+        assertFalse(request.toString().contains("thinkingBudget"));
+        assertFalse(request.has("tools"));
     }
     @Test public void distinguishesMissingTextBlockingAndUnknownSchema() throws Exception {
         for (String[] fixture : new String[][]{

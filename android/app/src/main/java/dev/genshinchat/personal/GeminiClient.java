@@ -9,7 +9,7 @@ import java.nio.charset.StandardCharsets;
 
 /** One fixed official destination, one HTTP attempt, no redirects or retries. */
 final class GeminiClient {
-    static final String MODEL = "gemini-3.8-flash";
+    static final String MODEL = "gemini-4-hydrogen";
     static final String API_VERSION = "v1";
     static final int CONNECT_TIMEOUT_MS = 15000, READ_TIMEOUT_MS = 60000;
     private static final String ENDPOINT = "https://generativelanguage.googleapis.com/" + API_VERSION + "/models/" + MODEL;

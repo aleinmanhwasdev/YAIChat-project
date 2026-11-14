@@ -31,3 +31,11 @@ it('never exposes untrusted error details or inherited object keys to the UI', (
     if (['toString', '__proto__', 'constructor'].includes(code)) expect(errorCode(error)).toBe('SERVICE');
   }
 });
+
+it('explains the minimal-generation prerequisite without suggesting another HTTP request', () => {
+  const result = explainDiagnostic('DIAGNOSTIC_PREREQUISITE');
+  expect(result).toContain('Varesa permanece bloqueada');
+  expect(result).toContain('no se envió una solicitud adicional');
+  expect(result).toContain('finaliza la sesión');
+  expect(explain({ code: 'DIAGNOSTIC_PREREQUISITE', message: 'PRIVATE_FIXTURE' })).not.toContain('PRIVATE_FIXTURE');
+});

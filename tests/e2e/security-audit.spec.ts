@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 
 test('audit: Settings save, replace and delete with a fake native vault; chat files survive', async ({ page }) => {
   // Only the transport is replaced. This does NOT validate Android Keystore encryption.
-  await page.route('**/src/services/native.ts', route => route.fulfill({ contentType: 'application/javascript', body: `
+  await page.route('**/src/services/native.ts*', route => route.fulfill({ contentType: 'application/javascript', body: `
     const files = new Map(); let key = '';
     export const isAndroid = true;
     export const Native = {

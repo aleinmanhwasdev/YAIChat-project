@@ -54,3 +54,6 @@ android/capacitor-cordova-android-plugins/
 
 # Explicit diagnostic APK requested by the owner on its private testing branch.
 !testing/gemini-diagnostics/GenshinChat-Diagnostic.apk
+
+# Independently installable Hydrogen diagnostic APK authorized for this testing branch.
+!testing/hydrogen-diagnostics/GenshinChat-Hydrogen-Diagnostic.apk

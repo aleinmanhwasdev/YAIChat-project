@@ -7,7 +7,7 @@ export interface DiagnosticResult {
 }
 export interface DiagnosticStatus {
   active: boolean; running: boolean; attempts: number; limit: number; waitMs: number;
-  model: string; apiVersion: string; results: DiagnosticResult[]; report: string; storageWarning: boolean;
+  model: string; apiVersion: string; thinkingLevel: string; results: DiagnosticResult[]; report: string; storageWarning: boolean;
 }
 
 export interface NativeBridge {

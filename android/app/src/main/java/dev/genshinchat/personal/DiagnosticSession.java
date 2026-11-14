@@ -41,7 +41,7 @@ final class DiagnosticSession {
         if (status != JSONObject.NULL && (!(status instanceof Number) || ((Number)status).intValue() < 100 || ((Number)status).intValue() > 599)) throw new GeminiProtocol.Failure("STORAGE");
         long duration = source.getLong("durationMs");
         if (duration < 0 || duration > 86400000) throw new GeminiProtocol.Failure("STORAGE");
-        String finish = allowed(source.getString("finishReason"), Arrays.asList("NONE", "OTHER", "STOP", "MAX_TOKENS", "SAFETY", "RECITATION", "BLOCKLIST", "PROHIBITED_CONTENT", "SPII", "IMAGE_SAFETY"));
+        String finish = allowed(source.getString("finishReason"), GeminiProtocol.FINISH_REASONS);
         return new JSONObject().put("test", KINDS.get(index)).put("httpStatus", status).put("durationMs", duration)
             .put("stage", allowed(source.getString("stage"), STAGES)).put("code", allowed(source.getString("code"), CODES))
             .put("finishReason", finish).put("expectedOK", source.optBoolean("expectedOK", false));
@@ -84,6 +84,9 @@ final class DiagnosticSession {
         int count = state.getJSONArray("results").length();
         if (count >= LIMIT) throw new GeminiProtocol.Failure("DIAGNOSTIC_LIMIT");
         if (!KINDS.get(count).equals(kind)) throw new GeminiProtocol.Failure("DIAGNOSTIC_ORDER");
+        // Read the native result, not a UI flag or an exact match of the response to "OK".
+        if (kind.equals("varesa") && !"TEXT_OK".equals(state.getJSONArray("results").getJSONObject(1).getString("code")))
+            throw new GeminiProtocol.Failure("DIAGNOSTIC_PREREQUISITE");
         if (waitMs() > 0) throw new GeminiProtocol.Failure("DIAGNOSTIC_COOLDOWN");
         JSONObject next = copy();
         next.getJSONArray("results").put(record(kind, null, 0, "LOCAL", "RUNNING", "NONE", false));
@@ -122,11 +125,11 @@ final class DiagnosticSession {
     }
     synchronized JSONObject status() throws Exception {
         return new JSONObject().put("active", state.getBoolean("active")).put("running", running).put("attempts", state.getJSONArray("results").length())
-            .put("limit", LIMIT).put("waitMs", waitMs()).put("model", GeminiClient.MODEL).put("apiVersion", GeminiClient.API_VERSION)
+            .put("limit", LIMIT).put("waitMs", waitMs()).put("model", GeminiClient.MODEL).put("apiVersion", GeminiClient.API_VERSION).put("thinkingLevel", GeminiProtocol.THINKING_LEVEL)
             .put("results", new JSONArray(state.getJSONArray("results").toString())).put("storageWarning", storageWarning).put("report", report());
     }
     synchronized String report() throws Exception {
-        StringBuilder text = new StringBuilder("Genshin Chat — Diagnóstico Gemini\nVersión: 0.0.1-diagnostico.5-debug\nModelo: " + GeminiClient.MODEL + "\nVersión API: " + GeminiClient.API_VERSION + "\nTimeout conexión/lectura: 15000/60000 ms\nLímite de salida diagnóstico: " + TOKENS + " tokens\n");
+        StringBuilder text = new StringBuilder("Genshin Chat — Diagnóstico Hydrogen\nVersión: 0.0.1-hydrogen-diagnostico.6-debug\nModelo: " + GeminiClient.MODEL + "\nVersión API: " + GeminiClient.API_VERSION + "\nRazonamiento: " + GeminiProtocol.THINKING_LEVEL + "\nTimeout conexión/lectura: 15000/60000 ms\nLímite de salida diagnóstico: " + TOKENS + " tokens\n");
         JSONArray results = state.getJSONArray("results");
         for (int i = 0; i < results.length(); i++) {
             JSONObject r = results.getJSONObject(i);
@@ -136,6 +139,8 @@ final class DiagnosticSession {
                 .append("\nResultado: ").append(r.getString("code")).append("\nFinalización: ").append(r.getString("finishReason")).append('\n');
             if (i == 1 && "TEXT_OK".equals(r.getString("code"))) text.append("Respuesta coincide con OK: ").append(r.getBoolean("expectedOK") ? "sí" : "no").append('\n');
         }
+        if (results.length() == 2 && !"TEXT_OK".equals(results.getJSONObject(1).getString("code")))
+            text.append("\nVaresa no habilitada: el POST mínimo no recibió texto válido. No se envió la tercera prueba.\n");
         return text.append("\nIntentos reservados: ").append(results.length()).append("/3\nSesión: ").append(state.getBoolean("active") ? "activa" : "cerrada")
             .append(storageWarning ? "\nAviso: el último resultado solo pudo conservarse en memoria." : "")
             .append("\nSin claves, contenidos, cabeceras ni datos personales. Copia local, sin envío automático.").toString();

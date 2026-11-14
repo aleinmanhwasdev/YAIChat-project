@@ -1,0 +1,103 @@
+{
+  "accessed": "2026-11-14",
+  "sources": [
+    {
+      "name": "hydrogen",
+      "url": "https://aistudio.google.com/docs/models/gemini-4-hydrogen",
+      "outcome": "200 https://aistudio.google.com/docs/models/gemini-4-hydrogen",
+      "exit": 0,
+      "error": "",
+      "sha256": "a6092c96e31551c57259ccf4d51cdf894276e9f95a444d6dc2a858cfa0b6240f",
+      "bytes": 4883
+    },
+    {
+      "name": "whats-new",
+      "url": "https://aistudio.google.com/docs/whats-new-gemini-4-hydrogen",
+      "outcome": "200 https://aistudio.google.com/docs/whats-new-gemini-4-hydrogen",
+      "exit": 0,
+      "error": "",
+      "sha256": "b610108f9b62af949507762e7e15b431fe4cd7ea7da61be3503152b4128e106c",
+      "bytes": 22666
+    },
+    {
+      "name": "pricing",
+      "url": "https://aistudio.google.com/docs/pricing",
+      "outcome": "200 https://aistudio.google.com/docs/pricing",
+      "exit": 0,
+      "error": "",
+      "sha256": "2185b4ebe9b296fe5d6827fba6b9879ddef5c80ca7e41e7cedfe54d3e340085b",
+      "bytes": 111627
+    },
+    {
+      "name": "rate-limits",
+      "url": "https://aistudio.google.com/docs/rate-limits",
+      "outcome": "200 https://aistudio.google.com/docs/rate-limits",
+      "exit": 0,
+      "error": "",
+      "sha256": "9b36b8da5ddd92db1eeb58909d2a637e2fbf13c87137acb2226c073bf080f91c",
+      "bytes": 11666
+    },
+    {
+      "name": "generate-content",
+      "url": "https://ai.google.dev/api/generate-content",
+      "outcome": "200 https://aistudio.google.com/api-reference/generate-content",
+      "exit": 0,
+      "error": "",
+      "sha256": "75de66c2bc7fb35373a832838468ca339c20a77df8ed795b7f42cb8b7d04f9e6",
+      "bytes": 96046
+    },
+    {
+      "name": "api-versions",
+      "url": "https://ai.google.dev/gemini-api/docs/api-versions",
+      "outcome": "200 https://aistudio.google.com/api-reference/api-versions",
+      "exit": 0,
+      "error": "",
+      "sha256": "030467e6074a429e2f15ebc737d2a7a34cbadb7fc28d5ed27574fad071219c0f",
+      "bytes": 8486
+    },
+    {
+      "name": "text-generation",
+      "url": "https://aistudio.google.com/docs/text-generation",
+      "outcome": "200 https://aistudio.google.com/docs/text-generation",
+      "exit": 0,
+      "error": "",
+      "sha256": "0692970ed8360da98e4fa8a8184492c446dd85b9a31e7cc1941addecf523b678",
+      "bytes": 47429
+    },
+    {
+      "name": "models",
+      "url": "https://ai.google.dev/gemini-api/docs/models",
+      "sha256": "a60af4004277761c88d64b0089b52c247c4dc3a78aa64baf8742ff06f4d1d1f3",
+      "bytes": 24274,
+      "https_get_succeeded": true
+    },
+    {
+      "name": "thinking",
+      "url": "https://ai.google.dev/gemini-api/docs/thinking",
+      "sha256": "69ace528ad9b40a59706c07b449107dcd9d5f56f60afbc4b9250f937c1e80bc1",
+      "bytes": 38986,
+      "https_get_succeeded": true
+    },
+    {
+      "name": "regions",
+      "url": "https://aistudio.google.com/docs/available-regions",
+      "sha256": "0bf64c800514c31e7f2c6bef2e442de354b5f5e9729527ee2241838b6d7ecdd4",
+      "bytes": 4347,
+      "https_get_succeeded": true
+    },
+    {
+      "name": "api-key",
+      "url": "https://aistudio.google.com/docs/api-key",
+      "sha256": "329b68bb3f1c198336a1cb56444a16225492efec833f13098dfac0a730c345e1",
+      "bytes": 16868,
+      "https_get_succeeded": true
+    },
+    {
+      "name": "thinking-generate-content",
+      "url": "https://aistudio.google.com/docs/thinking?generate-content=true",
+      "sha256": "7114c647ccfbcd585cb664decf0b985224ffa7a344f42fcfd15d9a6ad6a4bf95",
+      "bytes": 40306,
+      "https_get_succeeded": true
+    }
+  ]
+}

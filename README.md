@@ -1,3 +1,17 @@
+# Genshin Chat Hydrogen Diagnóstico · 0.0.1-hydrogen-diagnostico.6-debug
+
+Esta rama experimental `testing/hydrogen-diagnostics` parte del commit `46ce1ff2308e9099e7b9be489f5a9050b2098a46`. La APK usa el paquete independiente `dev.genshinchat.personal.hydrogen`; conserva las instalaciones y APK anteriores.
+
+- [Descarga privada, SHA-256 e instrucciones para la tablet](testing/hydrogen-diagnostics/README.md).
+- [Compatibilidad oficial, cambios, validación y pendientes](docs/HYDROGEN_DIAGNOSTICS.md).
+- Modelo fijo `gemini-4-hydrogen`, API `v1`, razonamiento `LOW`, máximo diagnóstico 1024 tokens y tiempos 15000/60000 ms.
+- Tres pruebas manuales como máximo; Varesa solo se habilita tras texto válido del POST mínimo. Sin fallback, reintentos automáticos, streaming ni Grounding.
+- No se realizaron solicitudes autenticadas a Gemini desde cloud. El acceso de la cuenta y el funcionamiento real quedan pendientes de la tablet. Es una APK debug de diagnóstico, no una integración definitiva ni una release aprobada.
+
+La documentación siguiente se conserva como referencia histórica del diagnóstico anterior y de la entrega base. Para esta APK Hydrogen usa los enlaces de arriba.
+
+---
+
 # Genshin Chat Diagnóstico · 0.0.1-diagnostico.5-debug
 
 Esta rama **`testing/gemini-diagnostics`** parte de `e293ac034b7d51ef6d2d3d085b89662d96c599c5`, con las correcciones de claves con puntos y capturas. Contiene el código de la APK experimental **Genshin Chat Diagnóstico**, paquete independiente `dev.genshinchat.personal.diagnostic`.

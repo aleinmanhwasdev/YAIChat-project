@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 
 test('testing: long dotted credentials stay hidden and reach native transport unchanged; errors are distinct', async ({page}) => {
   // This transport fixture tests React behavior, not Android encryption or Google's acceptance.
-  await page.route('**/src/services/native.ts',route=>route.fulfill({contentType:'application/javascript',body:`
+  await page.route('**/src/services/native.ts*',route=>route.fulfill({contentType:'application/javascript',body:`
     const files=new Map([['profile.json',JSON.stringify({schemaVersion:1,name:'Fixture',chatName:'Audit',avatar:'flower'})]]);
     let key='';const received=[];window.__nextCredentialError='';window.__receivedCredentials=received;
     export const isAndroid=true;

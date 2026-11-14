@@ -1,0 +1,42 @@
+{
+  "package": "dev.genshinchat.personal.hydrogen",
+  "version": "0.0.1-hydrogen-diagnostico.6-debug",
+  "versionCode": 6,
+  "bytes": 8695295,
+  "sha256": "656438d7c01d98a56cc8fd9ac8ecc6a6cac9a825ed5d235f822c75ea634811bb",
+  "signed": true,
+  "signature": "Android Debug, APK v2",
+  "debuggable": true,
+  "certificate_sha256": "3ffdefff3701c964d20edd30c5befbe7fb873869922bf941447a1c97043a0103",
+  "webview_debugging": false,
+  "web_assets_compared": 28,
+  "backup_exclusions": 18,
+  "permissions": [
+    "android.permission.INTERNET",
+    "dev.genshinchat.personal.hydrogen.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+  ],
+  "minSdk": 24,
+  "targetSdk": 36,
+  "minWebView": 111,
+  "limitations": [
+    "No Android runtime, real Keystore, device TLS or authenticated Gemini validation.",
+    "Known-pattern scanning is not proof that every possible secret is absent."
+  ],
+  "date": "2026-11-14",
+  "base_commit": "46ce1ff2308e9099e7b9be489f5a9050b2098a46",
+  "model": "gemini-4-hydrogen",
+  "api_version": "v1",
+  "thinking_level": "LOW",
+  "diagnostic_max_output_tokens": 1024,
+  "connect_timeout_ms": 15000,
+  "read_timeout_ms": 60000,
+  "tests": {
+    "typescript": 73,
+    "browser": 17,
+    "java_jvm": 19,
+    "simulated_native_assertions": 166,
+    "instrumented_compiled": 7,
+    "instrumented_executed": 0
+  },
+  "authenticated_gemini_requests": 0
+}

@@ -4,6 +4,14 @@ import org.json.*;
 
 /** Pure protocol code, covered by JVM tests. No API keys, logging or network here. */
 final class GeminiProtocol {
+    static final String THINKING_LEVEL = "LOW";
+    // Closed set from Google's generateContent reference; never copy arbitrary server strings.
+    static final java.util.List<String> FINISH_REASONS = java.util.Arrays.asList(
+        "NONE", "OTHER", "FINISH_REASON_UNSPECIFIED", "STOP", "MAX_TOKENS", "SAFETY", "RECITATION",
+        "LANGUAGE", "BLOCKLIST", "PROHIBITED_CONTENT", "SPII", "MALFORMED_FUNCTION_CALL", "IMAGE_SAFETY",
+        "IMAGE_PROHIBITED_CONTENT", "IMAGE_OTHER", "NO_IMAGE", "IMAGE_RECITATION", "UNEXPECTED_TOOL_CALL",
+        "TOO_MANY_TOOL_CALLS", "MISSING_THOUGHT_SIGNATURE", "MALFORMED_RESPONSE", "ESCALATION",
+        "PUP_LIMITED_DISABLED", "CONTINUATION", "MODEL_ARMOR");
     static final class Failure extends Exception {
         final String code;
         Integer httpStatus = null;
@@ -29,7 +37,9 @@ final class GeminiProtocol {
         }
         if (size > 24000 || !previous.equals("user")) throw new Failure("REQUEST_INVALID");
         // No tools, paid fallback models, SDK telemetry or automatic retry.
-        JSONObject result = new JSONObject().put("contents", contents).put("generationConfig", new JSONObject().put("maxOutputTokens", tokens));
+        JSONObject config = new JSONObject().put("maxOutputTokens", tokens)
+            .put("thinkingConfig", new JSONObject().put("thinkingLevel", THINKING_LEVEL));
+        JSONObject result = new JSONObject().put("contents", contents).put("generationConfig", config);
         if (system != null) result.put("systemInstruction", new JSONObject().put("parts", new JSONArray().put(new JSONObject().put("text", system))));
         return result;
     }
@@ -89,6 +99,6 @@ final class GeminiProtocol {
         JSONArray candidates = data.optJSONArray("candidates");
         JSONObject first = candidates == null ? null : candidates.optJSONObject(0);
         String value = first == null ? "NONE" : first.optString("finishReason", "NONE");
-        return java.util.Arrays.asList("STOP", "MAX_TOKENS", "SAFETY", "RECITATION", "BLOCKLIST", "PROHIBITED_CONTENT", "SPII", "IMAGE_SAFETY", "NONE").contains(value) ? value : "OTHER";
+        return FINISH_REASONS.contains(value) ? value : "OTHER";
     }
 }

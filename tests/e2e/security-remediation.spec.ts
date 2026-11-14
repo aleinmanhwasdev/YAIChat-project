@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 
 test('remediation: corrupt credential store can be reset without deleting profile or conversations', async ({page}) => {
-  await page.route('**/src/services/native.ts', route => route.fulfill({contentType:'application/javascript',body:`
+  await page.route('**/src/services/native.ts*', route => route.fulfill({contentType:'application/javascript',body:`
     const profile=JSON.stringify({schemaVersion:1,name:'Fixture',chatName:'Audit',avatar:'flower'});
     const files=new Map([['profile.json',profile]]); let corrupt=true;
     export const isAndroid=true;

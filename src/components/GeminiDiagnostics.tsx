@@ -13,6 +13,7 @@ export function GeminiDiagnostics({ ready, onActive }: { ready: boolean; onActiv
   const [busy, setBusy] = useState(false), [notice, setNotice] = useState('');
   const [deadline, setDeadline] = useState(0), [now, setNow] = useState(Date.now);
   const wait = Math.max(0, deadline - now);
+  const minimalSucceeded = status?.results.some(result => result.test === 'minimal' && result.code === 'TEXT_OK') ?? false;
   useEffect(() => {
     if (!isAndroid) return;
     let mounted = true;
@@ -53,18 +54,20 @@ export function GeminiDiagnostics({ ready, onActive }: { ready: boolean; onActiv
     <h3 id="diagnostics-title">Diagnóstico de conexión Gemini</h3>
     <p>Pruebas manuales con mensajes ficticios, sin historial personal. Máximo tres intentos por sesión, separados por al menos 60 segundos. Sin reintentos automáticos ni búsquedas.</p>
     <p>La consulta GET solo comprueba metadatos. Para comprobar generación hace falta recibir texto en una prueba POST.</p>
+    <p>Varesa solo se habilita si la generación mínima recibe texto válido. Si falla, copia el informe y finaliza la sesión.</p>
     {!isAndroid && <small>Disponible en el APK Android de diagnóstico.</small>}
     {isAndroid && <>
-      <p>Modelo: <strong>{status?.model ?? 'leyendo configuración local…'}</strong>{status && <> · API {status.apiVersion}</>}</p>
+      <p>Modelo: <strong>{status?.model ?? 'leyendo configuración local…'}</strong>{status && <> · API {status.apiVersion} · Razonamiento {status.thinkingLevel}</>}</p>
       <p role="status">Intentos: {status?.attempts ?? 0}/3 · {status?.active ? 'Sesión activa' : 'Sesión cerrada'}{wait > 0 && ` · Espera ${Math.ceil(wait / 1000)} s`}</p>
       {!status?.active && <button className="secondary-button" disabled={!status || !ready || busy} onClick={() => void action(() => Native.startDiagnostics(), 'Sesión iniciada. Cada botón ejecuta una única prueba.')} >Iniciar sesión de diagnóstico</button>}
       {status?.active && <>
         <small>Durante esta sesión se bloquean las conversaciones y la comprobación habitual para respetar el límite. Un fallo también consume su intento; no vuelvas a probarlo automáticamente.</small>
         <div className="diagnostic-actions">{tests.map(({ kind, label }, index) => <button key={kind} className="secondary-button"
-          disabled={!ready || busy || status.running || wait > 0 || status.attempts !== index}
+          disabled={!ready || busy || status.running || wait > 0 || status.attempts !== index || (kind === 'varesa' && !minimalSucceeded)}
           onClick={() => void action(() => Native.runDiagnostic(kind === 'varesa' ? { test: kind, systemInstruction: personalityInstruction('varesa') } : { test: kind }))}>
           {label}{status.attempts > index ? ' · realizado' : ''}
         </button>)}</div>
+        {status.attempts === 2 && !status.running && !minimalSucceeded && <p role="status">El POST mínimo no recibió texto válido. Varesa permanece bloqueada; no se enviará la tercera prueba.</p>}
         <button className="secondary-button" disabled={busy || status.running} onClick={() => void action(() => Native.finishDiagnostics(), 'Sesión cerrada. El informe se conserva hasta que inicies otra sesión.')} >Finalizar sesión</button>
       </>}
       {busy && <p role="status">Procesando una acción. No se repetirá automáticamente.</p>}

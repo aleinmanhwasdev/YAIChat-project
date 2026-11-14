@@ -33,6 +33,7 @@ const messages: Record<ErrorCode, string> = {
   DIAGNOSTIC_ACTIVE: 'Hay una sesión de diagnóstico activa. Finalízala en Ajustes antes de usar las conversaciones o la comprobación habitual.',
   DIAGNOSTIC_INACTIVE: 'Inicia una sesión de diagnóstico antes de ejecutar las pruebas.',
   DIAGNOSTIC_LIMIT: 'Se alcanzó el límite de tres intentos de esta sesión. No se enviaron solicitudes adicionales.',
+  DIAGNOSTIC_PREREQUISITE: 'La generación mínima no recibió texto válido. Varesa permanece bloqueada; no se envió una solicitud adicional. Copia el informe y finaliza la sesión.',
   DIAGNOSTIC_ORDER: 'Ejecuta las pruebas en orden: modelo, generación mínima y Varesa.',
   DIAGNOSTIC_COOLDOWN: 'Espera al menos 60 segundos entre las pruebas. No se envió una solicitud adicional.',
 };
