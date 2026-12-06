@@ -1,20 +1,8 @@
 import { expect, test } from '@playwright/test';
+import { simulateAndroid } from './alpha-bridge';
 
 test('remediation: corrupt credential store can be reset without deleting profile or conversations', async ({page}) => {
-  await page.route('**/src/services/native.ts', route => route.fulfill({contentType:'application/javascript',body:`
-    const profile=JSON.stringify({schemaVersion:1,name:'Fixture',chatName:'Audit',avatar:'flower'});
-    const files=new Map([['profile.json',profile]]); let corrupt=true;
-    export const isAndroid=true;
-    export const Native={
-      readFile:async({path})=>({data:files.get(path)??null}),
-      listFiles:async({path})=>({names:[...files.keys()].filter(p=>p.startsWith(path+'/')).map(p=>p.slice(path.length+1))}),
-      writeFile:async({path,data})=>{files.set(path,data)},
-      deleteFile:async({path})=>{files.delete(path)},
-      keyStatus:async()=>{if(corrupt)throw{code:'STORAGE'};return{present:false}},
-      deleteKey:async()=>{corrupt=false}
-    };
-    window.__remediationFiles=()=>[...files.entries()];
-  `}));
+  await simulateAndroid(page, true);
   await page.goto('/');
   await page.locator('.character-card').filter({hasText:'Varesa'}).click();
   await page.getByRole('button',{name:'Nueva conversación',exact:true}).first().click();

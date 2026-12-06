@@ -1,7 +1,7 @@
 import type { CSSProperties, ReactNode } from "react";
-import { characters, type CharacterId } from "../domain/characters";
+import { characterImage, type Character, type CharacterId } from "../domain/characters";
 import { Icon } from "../components/Icon";
-export function Home({profile,select,all,children}: {profile:{name:string};select:(id:CharacterId)=>void;all:()=>void;children:ReactNode}) { return <>
+export function Home({profile,select,all,children,characters,manage}: {characters: Character[];manage:()=>void;profile:{name:string};select:(id:CharacterId)=>void;all:()=>void;children:ReactNode}) { return <>
 <section className="welcome-hero">
                 <div className="eyebrow">
                   <span />
@@ -43,7 +43,7 @@ export function Home({profile,select,all,children}: {profile:{name:string};selec
                 <div className="section-heading">
                   <div>
                     <h2>¿Con quién quieres conversar hoy?</h2>
-                    <p>Tres formas distintas de sentirte en casa.</p>
+                    <button className="text-button" onClick={manage}><Icon name="plus" size={16} />Crear o gestionar personajes</button>
                   </div>
                   <span className="section-detail">
                     <Icon name="heart" size={15} />
@@ -80,10 +80,7 @@ export function Home({profile,select,all,children}: {profile:{name:string};selec
                         <span className="portrait-motif motif-two">
                           <Icon name={character.id === "yae" ? "fox" : character.motif} size={18} />
                         </span>
-                        <img
-                          src={`/characters/${character.id}-avatar.png`}
-                          alt={`Ilustración de ${character.name}`}
-                        />
+                        {characterImage(character) && <img src={characterImage(character)} alt={`Ilustración de ${character.name}`} />}
                         <span className="element-badge">
                           <Icon name={character.id === "yae" ? "fox" : character.motif} size={20} />
                         </span>
@@ -104,4 +101,4 @@ export function Home({profile,select,all,children}: {profile:{name:string};selec
                   ))}
                 </div>
               </section>
-              <section className="recent-section"><div className="section-heading"><div className="heading-inline"><Icon name="chat"/><h2>Historias que continúan</h2></div><button className="text-button" onClick={all}>Ver todas<Icon name="arrow" size={16}/></button></div>{children}</section><footer className="home-footer"><Icon name="leaf" size={16}/><span>Tu pequeño rincón de Teyvat · Proyecto de fans no oficial · 0.0.1</span></footer></>; }
+              <section className="recent-section"><div className="section-heading"><div className="heading-inline"><Icon name="chat"/><h2>Historias que continúan</h2></div><button className="text-button" onClick={all}>Ver todas<Icon name="arrow" size={16}/></button></div>{children}</section><footer className="home-footer"><Icon name="leaf" size={16}/><span>YAIChat · Your AI. Your space.</span></footer></>; }

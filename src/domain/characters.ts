@@ -1,8 +1,11 @@
 import type { IconName } from "../components/Icon";
-export type CharacterId = "varesa" | "yae" | "raiden";
+export type BuiltinCharacterId = "varesa" | "yae" | "raiden";
+export type CharacterId = string;
 export type Character = {
   id: CharacterId;
   name: string;
+  photo?: string;
+  custom?: boolean;
   subtitle: string;
   description: string;
   region: string;
@@ -14,7 +17,11 @@ export type Character = {
   text: string;
   quote: string;
 };
-export const characters: Character[] = [
+export function characterImage(character: Character, portrait = false) {
+  return character.custom ? character.photo : `/characters/${character.id}${portrait ? '' : '-avatar'}.png`;
+}
+
+export const characters: (Character & { id: BuiltinCharacterId })[] = [
   {
     id: "varesa",
     name: "Varesa",

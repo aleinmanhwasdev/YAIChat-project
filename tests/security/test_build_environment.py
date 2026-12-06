@@ -9,7 +9,7 @@ spec.loader.exec_module(android_cloud)
 class BuildEnvironmentTests(unittest.TestCase):
     def test_personal_credentials_do_not_reach_child_build_environment(self):
         source = {'PATH': '/fixture/bin', 'GEMINI_API_KEY': 'fake', 'OPENAI_API_KEY': 'fake',
-                  'ANTHROPIC_API_KEY': 'fake', 'GOOGLE_API_KEY': 'fake', 'GH_TOKEN': 'fake',
+                  'XAI_API_KEY': 'fake', 'GROK_API_KEY': 'fake', 'ANTHROPIC_API_KEY': 'fake', 'GOOGLE_API_KEY': 'fake', 'GH_TOKEN': 'fake',
                   'AWS_SECRET_ACCESS_KEY': 'fake', 'GOOGLE_APPLICATION_CREDENTIALS': '/fixture/private',
                   'GENSHIN_SIGNING_PASSWORD': 'fake'}
         self.assertEqual(android_cloud.build_process_environment(source), {'PATH': '/fixture/bin'})

@@ -60,7 +60,7 @@ test('browser credentials are disabled and no external requests occur', async ({
   const destinations: string[] = [];page.on('request',r => {if (!new URL(r.url()).hostname.match(/^(127\.0\.0\.1|localhost)$/)) destinations.push(r.url());});
   await onboarding(page); await page.getByRole('button',{name:'Ajustes',exact:true}).click();
   await expect(page.getByLabel('API Key de Gemini',{exact:true})).toBeDisabled();
-  await expect(page.locator('select')).toHaveCount(0); expect(destinations).toEqual([]);
+  await expect(page.getByLabel('Modelo de conversación')).toBeDisabled(); expect(destinations).toEqual([]);
 });
 test('long Markdown replies remain readable and never load remote content', async ({page}) => {
   await page.setViewportSize({width:390,height:844}); await onboarding(page);

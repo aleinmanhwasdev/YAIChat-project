@@ -1,4 +1,4 @@
-import type { CharacterId } from '../domain/characters';
+import type { BuiltinCharacterId } from '../domain/characters';
 import type { PersonalityConfig } from './types';
 import { varesaPersonality } from './varesa';
 import { yaeMikoPersonality } from './yae_miko';
@@ -9,14 +9,14 @@ export const personalities = {
   varesa: varesaPersonality,
   yae: yaeMikoPersonality,
   raiden: raidenPersonality,
-} as const satisfies { readonly [Id in CharacterId]: PersonalityConfig & { readonly id: Id } };
+} as const satisfies { readonly [Id in BuiltinCharacterId]: PersonalityConfig & { readonly id: Id } };
 
 function section(label: string, lines: readonly string[]) {
   return `${label}:\n${lines.map(line => `- ${line}`).join('\n')}`;
 }
 
 /** Pure formatting: no history, user profile, mutable affinity or learned memories. */
-export function personalityInstruction(id: CharacterId): string {
+export function personalityInstruction(id: BuiltinCharacterId): string {
   const p = personalities[id];
   return [
     `PERSONAJE: ${p.displayName}`,

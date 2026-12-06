@@ -1,3 +1,4 @@
+import type { ProviderId } from './yaichat';
 import type { CharacterId } from './characters';
 
 export type Mode = 'personaje' | 'general';
@@ -5,7 +6,7 @@ export type AvatarName = 'flower' | 'leaf' | 'spark' | 'heart' | 'sun';
 export type Profile = { schemaVersion: 1; name: string; chatName: string; avatar: AvatarName };
 export type Settings = { schemaVersion: 1; compact: boolean; decorations: boolean };
 export const defaultSettings: Settings = { schemaVersion: 1, compact: false, decorations: true };
-export type ErrorCode = 'NO_KEY' | 'INVALID_KEY' | 'OFFLINE' | 'QUOTA' | 'MODEL_UNAVAILABLE' | 'TIMEOUT' | 'BLOCKED' | 'SERVICE' | 'UNSUPPORTED' | 'STORAGE' | 'BUSY';
+export type ErrorCode = 'NO_KEY' | 'INVALID_KEY' | 'OFFLINE' | 'QUOTA' | 'MODEL_UNAVAILABLE' | 'TIMEOUT' | 'BLOCKED' | 'SERVICE' | 'UNSUPPORTED' | 'STORAGE' | 'BUSY' | 'CANCELLED' | 'CONTEXT_LIMIT';
 export type Source = { title: string; uri: string };
 export type Message = {
   id: string;
@@ -15,6 +16,8 @@ export type Message = {
   status: 'pending' | 'sent' | 'failed';
   error?: ErrorCode;
   sources?: Source[];
+  provider?: ProviderId;
+  model?: string;
 };
 export type Conversation = {
   schemaVersion: 1;
@@ -33,7 +36,7 @@ export function summarize(chat: Conversation): ChatSummary {
   return { ...metadata, count: messages.length, preview: messages.at(-1)?.text.slice(0, 120) ?? '' };
 }
 export const isId = (id: string) => /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(id);
-export const isCharacter = (id: unknown): id is CharacterId => ['varesa', 'yae', 'raiden'].includes(String(id));
+export const isCharacter = (id: unknown): id is CharacterId => typeof id === 'string' && (['varesa', 'yae', 'raiden'].includes(id) || isId(id));
 const record = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null && !Array.isArray(value);
 const date = (v: unknown) => typeof v === 'string' && Number.isFinite(Date.parse(v));
 export function parseProfile(raw: string): Profile {

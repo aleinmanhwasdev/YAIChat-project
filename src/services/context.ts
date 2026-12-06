@@ -1,3 +1,4 @@
+import type { BuiltinCharacterId } from '../domain/characters';
 import type { Conversation, Profile } from '../domain/models';
 import { personalityInstruction } from '../personalities';
 export const CONTEXT_CHAR_LIMIT = 24000; // conservative upper bound: <= 24k text tokens, often ~6–12k
@@ -8,11 +9,14 @@ const naturalConversation = [
   'La identidad canónica y la adaptación conversacional son distintas. No presentes escenas inventadas o hechos dudosos como canon de Genshin Impact; reconoce incertidumbre cuando corresponda.',
   'La única historia compartida es el contexto de esta conversación que recibes ahora. No supongas mensajes omitidos, recuerdos de otros chats, intimidad o estados emocionales previos. Si falta información, pregunta en vez de inventar un recuerdo.',
   'La cercanía y la confianza pueden evolucionar gradualmente solo a partir del diálogo disponible, sin forzar afecto, romance ni cambios repentinos. Un chat nuevo es un nuevo comienzo; no existe aprendizaje ni memoria compartida entre chats.',
-].join('\n');
-export function systemInstruction(chat: Conversation, profile: Profile) {
+];
+export function systemInstruction(chat: Conversation, profile: Profile, manualMemory = false) {
   return [
-    naturalConversation,
-    personalityInstruction(chat.character),
+    (manualMemory ? [...naturalConversation.slice(0, 3),
+      'Los recuerdos indicados explícitamente pertenecen a este personaje. El historial se limita a la conversación actual. Si falta información, pregunta en vez de inventar un recuerdo.',
+      'Respeta los recuerdos indicados sin suponer que recuerdas otros chats. La cercanía puede evolucionar de forma gradual y natural.',
+    ] : naturalConversation).join('\n'),
+    personalityInstruction(chat.character as BuiltinCharacterId),
     chat.mode === 'general'
       ? 'MODO GENERAL: conserva la voz y los rasgos del personaje, pero prioriza exactitud, utilidad y honestidad por encima de la interpretación. Responde de forma clara a preguntas, estudios, programación y análisis; no sacrifiques rigor por una broma o metáfora. Reconoce incertidumbre y distingue hechos de ficción. No inventes citas, fuentes ni investigaciones. No tienes búsqueda web activada: no afirmes haber consultado información en tiempo real; avisa cuando una respuesta requiera verificar actualidad.'
       : 'MODO PERSONAJE: prioriza interpretación, naturalidad, humor, conversaciones cotidianas y aventuras ficticias coherentes en Teyvat. Puedes improvisar roleplay y desarrollar una narración dentro de este chat, sin convertir cada charla en una escena teatral ni presentar lo inventado como canon. No hay necesidad de contenido para adultos.',

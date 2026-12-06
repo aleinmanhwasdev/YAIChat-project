@@ -1,5 +1,7 @@
 # Genshin Chat · 0.0.1-seguridad.3
 
+> La rama de desarrollo de YAIChat V2 tiene su propio informe de instalación, pruebas y arquitectura. Esta página conserva la documentación de Genshin Chat V1 como referencia. [Informe de YAIChat V2](docs/YAICHAT_V2_FASE_2.md)
+
 Aplicación personal y privada de fans para conversar con Varesa, Yae Miko y Raiden Shogun mediante Gemini. Basada en el prototipo Figma del proyecto. Es un proyecto **no oficial**, sin afiliación a HoYoverse; los personajes y las ilustraciones pertenecen a sus respectivos titulares. Véase [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 Versión Android: **0.0.1-seguridad.3**, `versionCode=3`, paquete `dev.genshinchat.personal`. Incluye las personalidades detalladas y las correcciones de seguridad de la fase 3. La versión base de `package.json` sigue siendo `0.0.1`.

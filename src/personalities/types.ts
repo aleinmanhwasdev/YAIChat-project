@@ -1,8 +1,8 @@
-import type { CharacterId } from '../domain/characters';
+import type { BuiltinCharacterId } from '../domain/characters';
 
 /** Permanent application configuration; never populated from conversation files. */
 export type PersonalityConfig = {
-  readonly id: CharacterId;
+  readonly id: BuiltinCharacterId;
   readonly displayName: string;
   readonly canonicalIdentity: string;
   readonly worldContext: string;

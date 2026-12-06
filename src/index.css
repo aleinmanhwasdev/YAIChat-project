@@ -2727,3 +2727,39 @@ input, textarea, select { font-size: 1rem; }
 @media (min-width: 1200px) { .conversation-workspace { grid-template-columns: 250px minmax(0,1fr); } .chat-rail .conversation-info > span { max-width: 165px; } }
 .chat-composer textarea::placeholder { color: #715e6a; }
 .sidebar small, .sidebar-version, .desktop-breadcrumb, .home-footer { color: #715e6a; }
+
+.foundation-form {
+  display: grid;
+  gap: .75rem;
+  margin: 1rem 0;
+}
+.foundation-form button {
+  justify-self: start;
+}
+.foundation-form textarea,
+.settings-card select {
+  width: 100%;
+  background: #fff;
+  border: 1px solid #d8cfe2;
+  border-radius: .75rem;
+  color: #302544;
+  padding: .7rem .85rem;
+  font: inherit;
+}
+.settings-card > select {
+  margin: .35rem 0 .65rem;
+}
+.character-memories {
+  margin-top: 1rem;
+}
+.character-memories li {
+  border-bottom: 1px solid #ede6ef;
+  padding: .45rem 0;
+  overflow-wrap: anywhere;
+}
+.character-editor-photo {
+  width: 4rem;
+  height: 4rem;
+  object-fit: cover;
+  border-radius: .75rem;
+}

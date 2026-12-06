@@ -4,13 +4,15 @@ import type { AiProvider } from './provider';
 import { AppError, errorCode } from './errors';
 import { INPUT_LIMIT } from './context';
 export class ChatService {
-  private busy = new Set<string>();
-  constructor(private repository: Repository, private provider: AiProvider) {}
+  private busy = new Map<string, AbortController>();
+  constructor(private repository: Pick<Repository, 'save'>, private provider: AiProvider) {}
   isBusy(id: string) { return this.busy.has(id); }
-  async send(chat: Conversation, profile: Profile, text: string, update: (chat: Conversation) => void, retry = false) {
+  cancel(id: string) { this.busy.get(id)?.abort(); }
+  async send(chat: Conversation, profile: Profile, text: string, update: (chat: Conversation) => void, retry = false, delta?: (text: string) => void) {
     if (this.busy.has(chat.id)) throw new AppError('BUSY');
     if (!retry && (!text.trim() || text.trim().length > INPUT_LIMIT)) return;
-    this.busy.add(chat.id);
+    const controller = new AbortController();
+    this.busy.set(chat.id, controller);
     const next = structuredClone(chat);
     try {
       if (retry) {
@@ -25,7 +27,7 @@ export class ChatService {
       try { await this.repository.save(next); } catch { throw new AppError('STORAGE'); }
       update(structuredClone(next));
       let response;
-      try { response = await this.provider.generate(next, profile); }
+      try { response = await this.provider.generate(next, profile, { id: crypto.randomUUID(), delta, signal: controller.signal }); }
       catch (error) {
         next.messages.at(-1)!.status = 'failed'; next.messages.at(-1)!.error = errorCode(error);
         try { await this.repository.save(next); }
@@ -33,7 +35,7 @@ export class ChatService {
         update(next); return;
       }
       next.messages.at(-1)!.status = 'sent';
-      next.messages.push({ id: crypto.randomUUID(), role: 'model', text: response.text, sources: response.sources, createdAt: new Date().toISOString(), status: 'sent' });
+      next.messages.push({ id: crypto.randomUUID(), role: 'model', text: response.text, sources: response.sources, createdAt: new Date().toISOString(), status: 'sent', provider: response.provider, model: response.model });
       if (response.truncated) next.messages.at(-1)!.text += '\n\n_Respuesta interrumpida por el límite de salida del modelo._';
       next.updatedAt = new Date().toISOString();
       // Keep the received answer visible even if the final disk write fails. Do not send again.

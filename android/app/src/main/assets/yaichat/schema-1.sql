@@ -1,0 +1,16 @@
+CREATE TABLE profile (id INTEGER PRIMARY KEY CHECK (id = 1), body TEXT NOT NULL);
+CREATE TABLE settings (id INTEGER PRIMARY KEY CHECK (id = 1), body TEXT NOT NULL);
+CREATE TABLE providers (id TEXT PRIMARY KEY, catalog TEXT, fetched_at INTEGER);
+INSERT INTO providers(id) VALUES ('gemini'), ('grok'), ('openai');
+CREATE TABLE preferences (id INTEGER PRIMARY KEY CHECK (id = 1), provider TEXT NOT NULL REFERENCES providers(id), model TEXT);
+INSERT INTO preferences(id, provider) VALUES (1, 'gemini');
+CREATE TABLE provider_models (provider TEXT PRIMARY KEY REFERENCES providers(id), model TEXT NOT NULL);
+CREATE TABLE characters (id TEXT PRIMARY KEY, name TEXT NOT NULL, personality TEXT NOT NULL DEFAULT '', definition TEXT NOT NULL DEFAULT '', builtin INTEGER NOT NULL DEFAULT 0 CHECK (builtin IN (0,1)), photo BLOB, provider TEXT REFERENCES providers(id), model TEXT, CHECK ((provider IS NULL) = (model IS NULL)));
+INSERT INTO characters(id, name, builtin) VALUES ('varesa', 'Varesa', 1), ('yae', 'Yae Miko', 1), ('raiden', 'Raiden Shogun', 1);
+CREATE TABLE conversations (id TEXT PRIMARY KEY, character TEXT NOT NULL REFERENCES characters(id) ON DELETE RESTRICT, title TEXT NOT NULL, mode TEXT NOT NULL CHECK (mode IN ('general','personaje')), created_at TEXT NOT NULL, updated_at TEXT NOT NULL);
+CREATE INDEX conversations_by_character ON conversations(character, updated_at DESC, id);
+CREATE INDEX conversations_by_date ON conversations(updated_at DESC, id);
+CREATE TABLE messages (chat TEXT NOT NULL REFERENCES conversations(id) ON DELETE CASCADE, id TEXT NOT NULL, ordinal INTEGER NOT NULL CHECK (ordinal >= 0), role TEXT NOT NULL CHECK (role IN ('user','model')), text TEXT NOT NULL, created_at TEXT NOT NULL, status TEXT NOT NULL CHECK (status IN ('pending','sent','failed')), error TEXT, sources TEXT, provider TEXT REFERENCES providers(id), model TEXT, PRIMARY KEY (chat, id), UNIQUE (chat, ordinal), CHECK ((provider IS NULL) = (model IS NULL)));
+CREATE TABLE memories (id TEXT PRIMARY KEY, character TEXT NOT NULL REFERENCES characters(id) ON DELETE CASCADE, text TEXT NOT NULL, updated_at TEXT NOT NULL);
+CREATE INDEX memories_by_character ON memories(character, updated_at DESC, id);
+CREATE TABLE legacy_import (id INTEGER PRIMARY KEY CHECK (id = 1), digest TEXT NOT NULL, chats INTEGER NOT NULL, messages INTEGER NOT NULL);

@@ -2,7 +2,7 @@ import type { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
   appId: 'dev.genshinchat.personal',
-  appName: 'Genshin Chat',
+  appName: 'YAIChat',
   webDir: 'dist',
   loggingBehavior: 'none',
   server: { androidScheme: 'https', errorPath: 'unsupported.html' },

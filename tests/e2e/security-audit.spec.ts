@@ -1,23 +1,9 @@
 import { expect, test } from '@playwright/test';
+import { simulateAndroid } from './alpha-bridge';
 
-test('audit: Settings save, replace and delete with a fake native vault; chat files survive', async ({ page }) => {
+test('audit: Settings save, replace and delete with a fake native vault; chats survive', async ({ page }) => {
   // Only the transport is replaced. This does NOT validate Android Keystore encryption.
-  await page.route('**/src/services/native.ts', route => route.fulfill({ contentType: 'application/javascript', body: `
-    const files = new Map(); let key = '';
-    export const isAndroid = true;
-    export const Native = {
-      readFile: async ({path}) => ({data:files.get(path) ?? null}),
-      writeFile: async ({path,data}) => {files.set(path,data)},
-      listFiles: async ({path}) => ({names:[...files.keys()].filter(p=>p.startsWith(path+'/')).map(p=>p.slice(path.length+1))}),
-      deleteFile: async ({path}) => {files.delete(path)},
-      keyStatus: async () => ({present:!!key}),
-      saveKey: async ({key:value}) => {key=value},
-      deleteKey: async () => {key=''},
-      checkConnection: async () => {if(!key) throw {code:'NO_KEY'}},
-      generate: async () => {if(!key) throw {code:'NO_KEY'}; return {text:'fixture',sources:[],truncated:false}}
-    };
-    window.__audit = { files:()=>[...files.entries()], keyIs:value=>key===value };
-  ` }));
+  await simulateAndroid(page);
   await page.goto('/');
   await page.getByLabel('Nombre de perfil', { exact: true }).fill('Auditoría');
   await page.getByLabel('Nombre para conversaciones', { exact: true }).fill('Fixture');

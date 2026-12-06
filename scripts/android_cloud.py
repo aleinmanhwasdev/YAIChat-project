@@ -19,7 +19,7 @@ def build_process_environment(source=None):
     blocked = {'GOOGLE_API_KEY', 'GEMINI_API_KEY', 'GITHUB_TOKEN', 'GH_TOKEN', 'NPM_TOKEN',
                'NODE_AUTH_TOKEN', 'AWS_ACCESS_KEY_ID', 'AWS_SECRET_ACCESS_KEY', 'AWS_SESSION_TOKEN',
                'AZURE_CLIENT_SECRET', 'GOOGLE_APPLICATION_CREDENTIALS'}
-    prefixes = ('GEMINI_', 'OPENAI_', 'ANTHROPIC_', 'GENSHIN_SIGNING_')
+    prefixes = ('GEMINI_', 'OPENAI_', 'XAI_', 'GROK_', 'ANTHROPIC_', 'GENSHIN_SIGNING_')
     source = os.environ if source is None else source
     return {name: value for name, value in source.items()
             if name not in blocked and not name.startswith(prefixes)}

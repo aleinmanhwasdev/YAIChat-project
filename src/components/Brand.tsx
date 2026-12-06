@@ -1,5 +1,5 @@
 import { Icon } from "./Icon";
-import type { Character } from "../domain/characters";
+import { characterImage, type Character } from "../domain/characters";
 export function Avatar({
   character,
   size = "normal",
@@ -12,7 +12,7 @@ export function Avatar({
       className={`avatar avatar-${character.id} ${size}`}
       style={{ background: character.color }}
     >
-      <img src={`/characters/${character.id}-avatar.png`} alt="" />
+      {characterImage(character) ? <img src={characterImage(character)} alt="" /> : <Icon name="user" size={20} />}
     </span>
   );
 }
@@ -26,7 +26,7 @@ export function Brand({ large = false }: { large?: boolean }) {
         </span>
       </span>
       <div>
-        Genshin<span>Chat</span>
+        YAI<span>Chat</span>
       </div>
     </div>
   );

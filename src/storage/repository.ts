@@ -2,13 +2,17 @@ import { type CharacterId, characters } from '../domain/characters';
 import { type ChatSummary, type Conversation, type Mode, type Profile, type Settings, defaultSettings, isId, parseChat, parseProfile, parseSettings, parseSummaries, summarize } from '../domain/models';
 import { AppError } from '../services/errors';
 import { files, type JsonFiles } from './files';
+import { SQLiteRepository } from './sqlite';
+import { personas } from './personas';
+import { isAndroid } from '../services/native';
+import { isCharacter } from '../domain/models';
 
 export const directory = (c: CharacterId) => `characters/${c === 'yae' ? 'yae_miko' : c}/chats`;
 export class Repository {
   private tail: Promise<unknown> = Promise.resolve();
   private summaries: ChatSummary[] = [];
   warnings: string[] = [];
-  constructor(private files: JsonFiles) {}
+  constructor(private files: JsonFiles, private all = async (): Promise<{id: string; name: string}[]> => characters) {}
   private serial<T>(op: () => Promise<T>): Promise<T> {
     const next = this.tail.then(op); this.tail = next.catch(() => undefined); return next;
   }
@@ -24,7 +28,7 @@ export class Repository {
     catch { this.warnings.push('Se reconstruyó el listado a partir de los archivos de conversación disponibles.'); }
     const valid: ChatSummary[] = [];
     // Reconcile filenames without loading message histories. Read only orphaned/missing index entries.
-    for (const character of characters) {
+    for (const character of await this.all()) {
       const names = await this.files.list(directory(character.id));
       for (const name of names) {
         const id = name.replace(/^chat_/, '').replace(/\.json$/, '');
@@ -42,7 +46,7 @@ export class Repository {
   }
   list() { return [...this.summaries].sort((a,b) => b.updatedAt.localeCompare(a.updatedAt)); }
   private path(character: CharacterId, id: string) {
-    if (!isId(id) || !characters.some(c => c.id === character)) throw new AppError('STORAGE');
+    if (!isId(id) || !isCharacter(character)) throw new AppError('STORAGE');
     return `${directory(character)}/chat_${id}.json`;
   }
   async load(character: CharacterId, id: string): Promise<Conversation> {
@@ -82,4 +86,4 @@ export class Repository {
   saveProfile(profile: Profile) { return this.serial(() => this.files.write('profile.json', JSON.stringify(parseProfile(JSON.stringify(profile))))); }
   saveSettings(settings: Settings) { return this.serial(() => this.files.write('settings.json', JSON.stringify(parseSettings(JSON.stringify(settings))))); }
 }
-export const repository = new Repository(files);
+export const repository = isAndroid ? new SQLiteRepository() : new Repository(files, () => personas.list());
