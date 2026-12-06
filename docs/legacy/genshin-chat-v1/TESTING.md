@@ -14,7 +14,7 @@ Comandos ejecutados: `pnpm typecheck`, `pnpm lint`, `pnpm test`, `pnpm build`, `
 
 Los informes y artefactos nuevos están en `artifacts/personalidades-r2/`; se conserva la entrega inicial. El APK declara `versionName = 0.0.1-personalidades.2` y `versionCode = 2`. Se comprobó que contiene los perfiles nuevos y que su HTML coincide con el build web.
 
-No se usa una API Key real y no se ha evaluado la respuesta exacta de Gemini en vivo. No se repitieron intentos de emulador: las tres pruebas de dispositivo de la entrega inicial continúan pendientes de ejecución; recompilar su APK no significa haberlas ejecutado. Véase [docs/PERSONALIDADES.md](docs/PERSONALIDADES.md).
+No se usa una API Key real y no se ha evaluado la respuesta exacta de Gemini en vivo. No se repitieron intentos de emulador: las tres pruebas de dispositivo de la entrega inicial continúan pendientes de ejecución; recompilar su APK no significa haberlas ejecutado. Véase [docs/PERSONALIDADES.md](PERSONALIDADES.md).
 
 ## Resultados de la entrega inicial 0.0.1
 

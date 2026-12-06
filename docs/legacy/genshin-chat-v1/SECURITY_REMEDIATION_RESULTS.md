@@ -2,7 +2,7 @@
 
 Fecha: 12 de noviembre de 2026. Versión resultante: **0.0.1-seguridad.3**, `versionCode=3`, paquete `dev.genshinchat.personal`.
 
-Referencias originales, conservadas sin cambios: [auditoría](../SECURITY_AUDIT.md), [plan de Astra](SECURITY_REMEDIATION_PLAN.md) y [resultados de fase 2](../artifacts/security-audit/validation.json).
+Referencias originales, conservadas sin cambios: [auditoría](SECURITY_AUDIT.md), [plan de Astra](SECURITY_REMEDIATION_PLAN.md) y resultados de fase 2 (`../artifacts/security-audit/validation.json`).
 
 ## A. Resumen de correcciones y conservación
 
@@ -10,7 +10,7 @@ Se corrigieron localmente las reglas de respaldo y la configuración de compilac
 
 La fase no autoriza ni acredita todavía el uso de una API Key personal. Quedan por verificar las protecciones nativas en Android y el comportamiento de transferencia/restauración. GC-05 conserva una mitigación parcial.
 
-Antes de los cambios se comprobaron los documentos, ambos APK anteriores, ZIP de fuentes, paquete de evidencias y recursos Figma. Se respaldaron 117 archivos de fuente/documentación y 67 artefactos previos en [before-source-and-audit.zip](../artifacts/security-remediation-r3/before-source-and-audit.zip); sus hashes están en [before-manifest.json](../artifacts/security-remediation-r3/before-manifest.json). El repositorio sigue sin commit de referencia, con archivos no rastreados. No se ejecutaron limpiezas ni restablecimientos destructivos.
+Antes de los cambios se comprobaron los documentos, ambos APK anteriores, ZIP de fuentes, paquete de evidencias y recursos Figma. Se respaldaron 117 archivos de fuente/documentación y 67 artefactos previos en before-source-and-audit.zip (`../artifacts/security-remediation-r3/before-source-and-audit.zip`); sus hashes están en before-manifest.json (`../artifacts/security-remediation-r3/before-manifest.json`). El repositorio sigue sin commit de referencia, con archivos no rastreados. No se ejecutaron limpiezas ni restablecimientos destructivos.
 
 Se preservaron personajes, paletas, ilustraciones, fuentes, personalidades, nombres, modos y separación de chats. No se modificaron el protocolo Gemini, modelo, cifrado del vault, persistencia JSON ni construcción de contexto. Los cambios visibles se limitan a avisos de seguridad, recuperación de credenciales y una página de compatibilidad.
 
@@ -32,7 +32,7 @@ Archivo modificado: `android/app/build.gradle`. Se incrementaron versión/códig
 
 Pruebas: build release, Android Lint, pruebas Java release, `aapt` del manifest real, `apksigner` y `zipalign`. El manifest no contiene `android:debuggable`, cuyo valor predeterminado es falso. `apksigner` devuelve `DOES NOT VERIFY / Missing META-INF/MANIFEST.MF`, coherente con el artefacto deliberadamente sin firmar. No se declara aprobada una firma inexistente.
 
-Evidencia: [manifest](../artifacts/security-remediation-r3/release-manifest.txt), [configuración Capacitor](../artifacts/security-remediation-r3/release-capacitor.json), [firma](../artifacts/security-remediation-r3/release-signature.txt), [inspección](../artifacts/security-remediation-r3/release-inspection.json).
+Evidencia: manifest (`../artifacts/security-remediation-r3/release-manifest.txt`), configuración Capacitor (`../artifacts/security-remediation-r3/release-capacitor.json`), firma (`../artifacts/security-remediation-r3/release-signature.txt`), inspección (`../artifacts/security-remediation-r3/release-inspection.json`).
 
 ### GC-02: exclusiones explícitas
 
@@ -40,7 +40,7 @@ Archivo modificado: `android/app/src/main/res/xml/data_extraction_rules.xml`. Ca
 
 Se mantienen `allowBackup=false`, `fullBackupContent=false` y `noBackupFilesDir` para credenciales. La inspección verifica las referencias del manifest a las reglas correctas, no solamente la existencia de un XML con ese nombre. AGP acorta las rutas de recursos en release: el inspector las resuelve desde la tabla de recursos antes de extraerlas.
 
-Pruebas: compilación/lint e inspección de los 18 `exclude` y sus rutas. [XML empaquetado](../artifacts/security-remediation-r3/release-backup-rules.txt). **No se ejecutó respaldo, restauración ni transferencia real**, por lo que no se da por verificado el comportamiento de todos los fabricantes.
+Pruebas: compilación/lint e inspección de los 18 `exclude` y sus rutas. XML empaquetado (`../artifacts/security-remediation-r3/release-backup-rules.txt`). **No se ejecutó respaldo, restauración ni transferencia real**, por lo que no se da por verificado el comportamiento de todos los fabricantes.
 
 ### GC-03 y GC-04: dependencias de desarrollo
 
@@ -104,7 +104,7 @@ Se obtuvieron respuestas válidas para las 51 búsquedas: 50 sin resultados y un
 
 No se identificaron avisos aplicables a las versiones examinadas en **esa base y esas búsquedas**. Esto completa una revisión puntual con una fuente accesible, pero no es un análisis exhaustivo de todas las bases o del código transitivo. OSV volvió a responder CONNECT HTTP 403; no se eludió el bloqueo. Queda recomendada una segunda revisión con OSV/NVD u otra base disponible antes de la aprobación definitiva.
 
-Evidencia: [resultados y evaluación](../artifacts/security-remediation-r3/maven-ghsa-results.json), [inventario release](../artifacts/security-remediation-r3/maven-release-runtime-inventory.json), páginas guardadas en `artifacts/security-remediation-r3/maven-ghsa/` y respuesta de red OSV. La cobertura no incluye todos los CVE de JDK, sistema Android ni todas las herramientas del sistema operativo.
+Evidencia: resultados y evaluación (`../artifacts/security-remediation-r3/maven-ghsa-results.json`), inventario release (`../artifacts/security-remediation-r3/maven-release-runtime-inventory.json`), páginas guardadas en `artifacts/security-remediation-r3/maven-ghsa/` y respuesta de red OSV. La cobertura no incluye todos los CVE de JDK, sistema Android ni todas las herramientas del sistema operativo.
 
 ## D. Pruebas ejecutadas y resultados
 
@@ -131,18 +131,18 @@ El aviso de lint restante es el recurso Capacitor `res/xml/config.xml` aparentem
 
 Las 3 comprobaciones de extracción de archivos de la auditoría **no se repitieron**: no cambió la extracción ni se ejecutó el instalador. Se conservan como evidencia histórica, separadas de las pruebas nuevas.
 
-Logs y resultados estructurados: [directorio de fase 3](../artifacts/security-remediation-r3/). Las pruebas de credenciales del navegador y del harness siguen siendo simulaciones; no se cuentan como ejecución de Android Keystore.
+Logs y resultados estructurados: directorio de fase 3 (`../artifacts/security-remediation-r3/`). Las pruebas de credenciales del navegador y del harness siguen siendo simulaciones; no se cuentan como ejecución de Android Keystore.
 
 ## E. APK, firma e instalación
 
-- Ruta: [genshin-chat-0.0.1-seguridad.3-release-unsigned.apk](../artifacts/security-remediation-r3/genshin-chat-0.0.1-seguridad.3-release-unsigned.apk).
+- Ruta: genshin-chat-0.0.1-seguridad.3-release-unsigned.apk (`../artifacts/security-remediation-r3/genshin-chat-0.0.1-seguridad.3-release-unsigned.apk`).
 - Tamaño: **7.716.150 bytes**.
 - SHA-256: `c61ab1e1dd83298b1325932bddbf2a5cae62486913f851ec8ea7b353dbba3f21`.
 - Tipo: **release**, sin depuración nativa ni del WebView; firma: **ninguna**.
 - Estado: **no instalable** hasta firmarse correctamente. No es una distribución aprobada ni un reemplazo instalable del APK debug previo.
 - Permisos: INTERNET y el permiso propio de nivel signature de AndroidX; no se añadieron permisos sensibles.
 
-Los dos APK previos permanecen intactos. Tampoco se reemplazó el ZIP auditado. Se entrega un [ZIP de fuentes nuevo](../artifacts/security-remediation-r3/genshin-chat-0.0.1-seguridad.3-source.zip) para esta revisión en el mismo directorio de fase 3.
+Los dos APK previos permanecen intactos. Tampoco se reemplazó el ZIP auditado. Se entrega un ZIP de fuentes nuevo (`../artifacts/security-remediation-r3/genshin-chat-0.0.1-seguridad.3-source.zip`) para esta revisión en el mismo directorio de fase 3.
 
 ### Decisión de firma pendiente
 

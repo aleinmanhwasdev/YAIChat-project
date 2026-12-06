@@ -51,9 +51,9 @@ El historial completo queda en disco. `buildContext` incluye turnos completos re
 
 Las instrucciones de personalidad proceden de `src/personalities/varesa.ts`, `yae_miko.ts` y `raiden.ts`, con un esquema de solo lectura y un formateador sin estado. Identidad canónica, adaptación, estilo y pautas permanecen separados de los JSON de historial. No hay estado de afinidad ni personalidad aprendida.
 
-En cada envío y reintento se reconstruye `systemInstruction`: pautas comunes, configuración del personaje, modo y nombre para conversaciones serializado como dato. El nombre de perfil no se envía. El puente nativo lo coloca en `systemInstruction.parts`, separado de los mensajes `contents`; no se inserta como mensaje del usuario. General conserva la voz y prioriza precisión, declarando que no dispone de búsqueda; Personaje favorece creatividad y conversación en Teyvat. La cercanía solo puede derivarse del contexto actual. Véase [docs/PERSONALIDADES.md](docs/PERSONALIDADES.md).
+En cada envío y reintento se reconstruye `systemInstruction`: pautas comunes, configuración del personaje, modo y nombre para conversaciones serializado como dato. El nombre de perfil no se envía. El puente nativo lo coloca en `systemInstruction.parts`, separado de los mensajes `contents`; no se inserta como mensaje del usuario. General conserva la voz y prioriza precisión, declarando que no dispone de búsqueda; Personaje favorece creatividad y conversación en Teyvat. La cercanía solo puede derivarse del contexto actual. Véase [docs/PERSONALIDADES.md](PERSONALIDADES.md).
 
-`AiProvider` permite añadir otro adaptador en el futuro sin cambiar el repositorio. La interfaz no expone selectores de proveedor ni modelo. El modelo interno, el endpoint y la política sin herramientas están en `GeminiClient`/`GeminiProtocol`. Consulta [docs/PROVIDER.md](docs/PROVIDER.md).
+`AiProvider` permite añadir otro adaptador en el futuro sin cambiar el repositorio. La interfaz no expone selectores de proveedor ni modelo. El modelo interno, el endpoint y la política sin herramientas están en `GeminiClient`/`GeminiProtocol`. Consulta [docs/PROVIDER.md](PROVIDER.md).
 
 ## Android y presentación
 

@@ -2,13 +2,13 @@
 
 Estado: **propuestas pendientes de autorización; ninguna corrección aplicada**.
 
-Informe principal: [SECURITY_AUDIT.md](../SECURITY_AUDIT.md). Evidencias: [validation.json](../artifacts/security-audit/validation.json). Versión revisada: `0.0.1-personalidades.2`, código Android 2.
+Informe principal: [SECURITY_AUDIT.md](SECURITY_AUDIT.md). Evidencias: validation.json (`../artifacts/security-audit/validation.json`). Versión revisada: `0.0.1-personalidades.2`, código Android 2.
 
 ## Condiciones para continuar
 
 - Esperar las instrucciones del usuario que autoricen las correcciones. Este documento describe trabajo futuro; no autoriza publicación, despliegues ni uso de credenciales personales.
 - Conservar ambos APK, los ZIP de fuentes, los resultados de auditoría y los archivos del usuario. La aplicación está en un repositorio sin commit de referencia y sus archivos aparecen como no rastreados; no ejecutar limpiezas basadas en ese estado.
-- Usar [source-baseline.json](../artifacts/security-audit/source-baseline.json) y el ZIP de fuentes de personalidades como referencias. El cierre de la auditoría comprobó que los 107 archivos existentes seguían intactos.
+- Usar source-baseline.json (`../artifacts/security-audit/source-baseline.json`) y el ZIP de fuentes de personalidades como referencias. El cierre de la auditoría comprobó que los 107 archivos existentes seguían intactos.
 - Mantener el diseño, personalidades, modelo de chats y aislamiento. No reconstruir la app ni actualizar todas las dependencias por conveniencia.
 - No ejecutar `setup_cloud.py` por rutina. El entorno ya dispone de herramientas; inspeccionar sus operaciones si alguna instalación llegara a ser necesaria.
 
@@ -67,7 +67,7 @@ Ejecutarlas cuando haya un dispositivo autorizado y disponible. No confundir `as
 
 Añadir/verificar recorridos con datos ficticios: reinicio, almacenamiento lleno, error de credenciales, timeout/cuota, ausencia de claves en logcat, navegación externa, funcionamiento offline y solicitudes simultáneas. Para TLS, usar certificados/servidores de prueba en una variante de test; nunca introducir validadores permisivos en producción. El harness JVM existente no valida un handshake TLS Android real.
 
-Completar escaneo de las 50 coordenadas en [maven-runtime-inventory.json](../artifacts/security-audit/maven-runtime-inventory.json) y herramientas de construcción con una base accesible. OSV devolvió CONNECT 403; no se obtuvo un resultado limpio. No subir APK, código, historiales ni secretos a analizadores externos.
+Completar escaneo de las 50 coordenadas en maven-runtime-inventory.json (`../artifacts/security-audit/maven-runtime-inventory.json`) y herramientas de construcción con una base accesible. OSV devolvió CONNECT 403; no se obtuvo un resultado limpio. No subir APK, código, historiales ni secretos a analizadores externos.
 
 ## 5. GC-05 y mejoras acotadas
 

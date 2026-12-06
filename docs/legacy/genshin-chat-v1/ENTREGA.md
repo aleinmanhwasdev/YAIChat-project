@@ -14,7 +14,7 @@ La búsqueda web es la limitación funcional explícita: permanece desactivada p
 
 React 19 + TypeScript + Vite + Tailwind CSS 4 + Capacitor 8.6.0. Android usa un plugin Java propio pequeño, sin SDK remoto, backend, cuentas o bases de datos. `AiProvider` permite incorporar otro adaptador posteriormente sin exponer un selector.
 
-Las llamadas HTTPS nativas y Android Keystore evitan recuperar la clave guardada en JavaScript. La clave introducida sí atraviesa brevemente el campo/puente y la memoria del proceso; no se promete que un APK sea inexpugnable. Las limitaciones y decisiones están descritas en [SECURITY_NOTES.md](../SECURITY_NOTES.md) y [ARCHITECTURE.md](../ARCHITECTURE.md).
+Las llamadas HTTPS nativas y Android Keystore evitan recuperar la clave guardada en JavaScript. La clave introducida sí atraviesa brevemente el campo/puente y la memoria del proceso; no se promete que un APK sea inexpugnable. Las limitaciones y decisiones están descritas en [SECURITY_NOTES.md](SECURITY_NOTES.md) y [ARCHITECTURE.md](ARCHITECTURE.md).
 
 ## C. Estructura
 
@@ -28,7 +28,7 @@ Los recorridos responsive cubren 360/390/600/840 px, fuentes ampliadas y orienta
 
 El entorno no tiene KVM ni las extensiones de virtualización necesarias. Se instaló e inició un emulador x86_64 mediante software. Los intentos alcanzaron estados `offline` y `unauthorized` en ADB; se reinició el servidor de pruebas reutilizando su identidad local y se intentó de nuevo. **No se obtuvo una ejecución confirmada de las tres pruebas de dispositivo**. Su compilación no cuenta como haberlas pasado. Hay tests preparados para archivos privados, Keystore y puente real; deben ejecutarse en un emulador con soporte adecuado o en un dispositivo de pruebas.
 
-No se usó una clave real de Gemini; por tanto, las pruebas no acreditan una petición autenticada exitosa, la cuota o el coste del modelo. [TESTING.md](../TESTING.md) contiene los comandos, diagnósticos y distinciones completas.
+No se usó una clave real de Gemini; por tanto, las pruebas no acreditan una petición autenticada exitosa, la cuota o el coste del modelo. [TESTING.md](TESTING.md) contiene los comandos, diagnósticos y distinciones completas.
 
 ## E. APK
 

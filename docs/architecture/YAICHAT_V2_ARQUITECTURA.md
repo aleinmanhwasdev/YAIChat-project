@@ -21,7 +21,7 @@ El volumen de contexto se acota de forma conservadora por longitud y bytes UTF-8
 
 ## Persistencia y relaciones
 
-[DDL que se empaqueta en Android](../android/app/src/main/assets/yaichat/schema-1.sql)
+[DDL que se empaqueta en Android](../../android/app/src/main/assets/yaichat/schema-1.sql)
 
 | Relación | Regla |
 | --- | --- |

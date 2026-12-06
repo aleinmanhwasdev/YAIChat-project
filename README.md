@@ -1,126 +1,34 @@
-# Genshin Chat · 0.0.1-seguridad.3
+# YAIChat
 
-> La rama de desarrollo de YAIChat V2 tiene su propio informe de instalación, pruebas y arquitectura. Esta página conserva la documentación de Genshin Chat V1 como referencia. [Informe de YAIChat V2](docs/YAICHAT_V2_FASE_2.md)
+**Your AI Chat** · **Your AI. Your space.**
 
-Aplicación personal y privada de fans para conversar con Varesa, Yae Miko y Raiden Shogun mediante Gemini. Basada en el prototipo Figma del proyecto. Es un proyecto **no oficial**, sin afiliación a HoYoverse; los personajes y las ilustraciones pertenecen a sus respectivos titulares. Véase [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+YAIChat es una aplicación personal de chat para Android. Permite conversar con personajes, gestionar historiales en el dispositivo y elegir un proveedor de IA para generar respuestas. Evoluciona de Genshin Chat V1, un proyecto de fans centrado en tres personajes y Gemini.
 
-Versión Android: **0.0.1-seguridad.3**, `versionCode=3`, paquete `dev.genshinchat.personal`. Incluye las personalidades detalladas y las correcciones de seguridad de la fase 3. La versión base de `package.json` sigue siendo `0.0.1`.
+**Estado actual · YAIChat V2 Alpha 01.** Los fundamentos están implementados y la validación en Android está en progreso. La APK es experimental, lleva firma de depuración y todavía no es una versión estable ni auditada. La instalación en el emulador fue exitosa. El arranque de la interfaz y las pruebas instrumentadas siguen sin verificarse.
 
-## Estado del APK y de seguridad
+[Descargar la APK Alpha 01](https://github.com/aleinmanhwasdev/genshin-chat-project-0.0.1/raw/676665bc861b275fd73ffee20b3e1dc3f6a57f33/artifacts/YAIChat-V2-Alpha-01.apk) · [Ficha de la versión y SHA-256](docs/releases/README.md#yaichat-v2--alpha-01) · [Documentación técnica](docs/README.md)
 
-El artefacto de referencia es `genshin-chat-0.0.1-seguridad.3-release-unsigned.apk`: una compilación **release sin firmar**, con depuración nativa y del WebView desactivadas. **No puede instalarse normalmente en Android hasta firmarse.** No es una distribución definitiva aprobada.
+## Qué incluye Alpha 01
 
-La pre-release de referencia se identifica con la etiqueta `v0.0.1-seguridad.3-unsigned`. Los artefactos descargables, cuando estén disponibles, se encuentran en [Releases del repositorio](https://github.com/aleinmanhwasdev/genshin-chat-project-0.0.1/releases), accesibles únicamente a las cuentas autorizadas por GitHub en el repositorio privado.
+- **Proveedores de IA.** Adaptadores nativos para Google Gemini, xAI Grok y OpenAI GPT. Cada proveedor tiene credenciales y catálogo de modelos propios. La generación admite streaming y cancelación.
+- **Personajes.** Creación y edición de personajes, con definición, personalidad, foto local y recuerdos manuales. Se conservan Varesa, Yae Miko y Raiden Shogun, con los modos General y Personaje y conversaciones independientes.
+- **Datos locales.** SQLite con SQLCipher guarda el perfil, los personajes, los chats y los recuerdos. Un importador nativo transaccional conserva en pruebas los registros de una copia preparada de V1. Su validación se hizo con datos ficticios.
+- **Privacidad.** Las credenciales guardadas permanecen en el almacén nativo protegido con Android Keystore. La generación envía al proveedor elegido el texto y el contexto necesarios, incluidos los recuerdos seleccionados. Las fotos quedan en el dispositivo. [Arquitectura](docs/architecture/YAICHAT_V2_ARQUITECTURA.md) · [Seguridad y privacidad](docs/security/README.md)
 
-| Archivo | Tamaño | SHA-256 |
-| --- | --- | --- |
-| `genshin-chat-0.0.1-seguridad.3-release-unsigned.apk` | 7.716.150 bytes | `c61ab1e1dd83298b1325932bddbf2a5cae62486913f851ec8ea7b353dbba3f21` |
+## Instalar la Alpha
 
-**Todavía no se recomienda introducir una API Key personal.** Permanecen pendientes cinco pruebas instrumentadas de Android, comprobaciones reales de Keystore/puente/TLS/logcat, transferencia/restauración y revisión final del release firmado. GC-05 está mitigado parcialmente: los plugins internos CapacitorHttp/WebView conservan algunos métodos explícitos.
+1. Usa un dispositivo Android de prueba con Android 7.0 o superior (API 24) y WebView 111 o posterior.
+2. Descarga la APK desde una cuenta con acceso al repositorio privado y comprueba el SHA-256 indicado en la ficha de la versión. [Vista del archivo en GitHub](https://github.com/aleinmanhwasdev/genshin-chat-project-0.0.1/blob/676665bc861b275fd73ffee20b3e1dc3f6a57f33/artifacts/YAIChat-V2-Alpha-01.apk) · [Ficha de la versión](docs/releases/README.md#yaichat-v2--alpha-01)
+3. Abre el APK en el dispositivo o ejecuta `adb install YAIChat-V2-Alpha-01.apk`. Abre **YAIChat** desde el lanzador. El paquete `dev.genshinchat.personal.yai.alpha` puede convivir con Genshin Chat V1.
 
-La fase 3 registró 51 pruebas unitarias, 14 de navegador y 10 Java aprobadas, además de comprobaciones de compatibilidad y transporte simulado. La auditoría npm de esa fase devolvió cero avisos. Esos resultados tienen la fecha y los límites documentados; no constituyen una garantía permanente ni convierten mocks en pruebas de Keystore real.
+Usa datos de prueba. La Alpha carece de un flujo para importar datos personales de V1 y las integraciones con proveedores fueron comprobadas con datos simulados. La instrumentación en Android, el comportamiento en dispositivos objetivo y la revisión independiente siguen pendientes. [Resultados y limitaciones](docs/testing/README.md)
 
-Consulta [resultados de las correcciones](docs/SECURITY_REMEDIATION_RESULTS.md), [auditoría original](SECURITY_AUDIT.md) y [guía de documentos y evidencias](docs/README.md). La firma Android y las pruebas con credenciales reales requieren pasos posteriores. Utilizar una firma distinta de la debug anterior puede impedir una actualización directa; no desinstalar una instalación con chats que se quieran conservar.
+## Desarrollo y próximos hitos
 
-## Funcionalidad
+La interfaz usa React, TypeScript, Vite y Tailwind CSS. Capacitor aloja la web en Android y la capa nativa en Java implementa red y almacenamiento. SQLCipher se integra con AndroidX SQLite. El informe de Fase 2 recoge las herramientas, los comandos de desarrollo y compilación y las comprobaciones realizadas. [Informe de Fase 2](docs/development/YAICHAT_V2_FASE_2.md)
 
-- Tres personajes con paletas, ilustraciones y configuraciones de personalidad independientes.
-- Onboarding con nombre de perfil y nombre para conversaciones separados; sin chats ni mensajes iniciales ficticios.
-- Modos Personaje y General asociados a cada conversación; creación, renombrado y borrado confirmado de chats.
-- Historial completo local; cada solicitud utiliza únicamente contexto reciente de ese chat y su configuración de personalidad. No hay memoria compartida entre conversaciones.
-- Markdown sin HTML ejecutable ni imágenes remotas, bloques de código desplazables, estados de error y reintentos sin duplicar el mensaje local.
-- Diseño para teléfonos y tablets, iconos Android personalizados y pantallas de inicio nativa/React.
+La evolución de la interfaz y del creador de personajes se planifica para Alpha 02. La memoria asistida y la optimización del contexto se planifican para Alpha 03. [Roadmap](ROADMAP.md) · [Changelog](CHANGELOG.md) · [Archivo de Genshin Chat V1](docs/legacy/genshin-chat-v1/README.md)
 
-Gemini se comunica mediante HTTPS nativo al destino oficial configurado. No se probaron solicitudes autenticadas con una clave real. No se garantiza acceso gratuito, cuota ni disponibilidad del modelo. La búsqueda web/Google Search Grounding está desactivada; no se simulan búsquedas ni fuentes.
+## Licencias y avisos
 
-## Tecnologías y estructura
-
-React 19, TypeScript, Vite 8.1.6, Tailwind 4, Capacitor 8 y Java Android. Persistencia JSON privada, Android Keystore con AES-GCM y cliente REST nativo de Gemini. El lockfile y `pnpm-workspace.yaml` registran las resoluciones y los overrides de seguridad de Minimatch.
-
-```text
-src/
-  components/      # marca, Markdown, diálogos y navegación
-  screens/         # inicio, onboarding, historial, chat, perfil y ajustes
-  domain/          # tipos, validación, personajes y rutas
-  personalities/   # Varesa, Yae Miko y Ei; sin historial aprendido
-  services/        # contexto, proveedor, errores y puente nativo
-  storage/         # repositorio y adaptadores JSON
-public/            # ilustraciones, favicon y página de compatibilidad
-android/           # proyecto nativo, recursos, Gradle y pruebas Java
-tests/             # pruebas unitarias, navegador y seguridad local
-scripts/           # herramientas de preparación y compilación cloud
-docs/              # informes, límites y decisiones técnicas
-licenses/          # licencias de fuentes empaquetadas
-```
-
-Los APK, respaldos, cachés, archivos de dispositivo y logs brutos no se guardan en Git. El APK de referencia se aloja como adjunto de una pre-release; no se usa Git LFS. No hay workflows de GitHub Actions ni despliegues configurados.
-
-## Requisitos de desarrollo
-
-- Node 24 y pnpm **11.25.0**; versiones fijadas en `.node-version`, `.mise.toml` y `package.json`.
-- Para Android: JDK **21**, Android SDK **36**, Build Tools compatibles con AGP 8.13.0 (en el entorno se usaron 35.0.0/36.0.0), platform-tools y licencias del SDK aceptadas.
-- Gradle **8.14.3**, descargado por el wrapper con SHA-256 fijado. Configurar `JAVA_HOME`, `ANDROID_HOME` y la ubicación local del SDK; `android/local.properties` es local y no se versiona.
-- Para navegador: Chromium/Chrome. Playwright usa `/usr/bin/chromium` por defecto; definir `CHROMIUM_PATH` si corresponde a otra ubicación.
-
-## Dependencias y desarrollo web
-
-Desde la raíz del proyecto:
-
-```sh
-pnpm install --frozen-lockfile
-pnpm typecheck
-pnpm lint
-pnpm test
-pnpm build
-pnpm test:e2e
-pnpm dev
-```
-
-`pnpm dev` sirve en `127.0.0.1:5173`; `pnpm preview` también escucha solo loopback. `dev:cloud` y `preview:cloud` permiten vistas remotas explícitas en un entorno confiable. La vista web guarda JSON de desarrollo en el navegador y **no permite guardar claves ni llamar a Gemini**. Los fixtures y respuestas simuladas pertenecen exclusivamente a las pruebas.
-
-## Compilación Android
-
-Preparar las herramientas anteriores y ejecutar primero la sincronización Capacitor, que genera assets y módulos auxiliares:
-
-```sh
-pnpm android:sync
-cd android
-./gradlew :app:assembleRelease :app:testReleaseUnitTest :app:lintRelease --max-workers=2
-```
-
-En Windows PowerShell, sustituir `./gradlew` por `.\gradlew.bat`. El artefacto resultante queda en `android/app/build/outputs/apk/release/app-release-unsigned.apk`. La variante release no utiliza credenciales de firma ni recurre silenciosamente a la firma debug.
-
-Para compilar la variante debug de desarrollo y los tests instrumentados, sin confundir compilación con ejecución:
-
-```sh
-./gradlew :app:assembleDebug :app:assembleDebugAndroidTest --max-workers=2
-```
-
-`connectedDebugAndroidTest` requiere un emulador/dispositivo confiable, disponible y autorizado, e instala la variante de pruebas. No se ejecutó con éxito durante las fases documentadas. Las instrucciones de firma y verificación posterior están en [el informe de fase 3](docs/SECURITY_REMEDIATION_RESULTS.md).
-
-Los scripts `scripts/setup_cloud.py` y `scripts/android_cloud.py` son auxiliares para el entorno cloud preparado bajo `/workspace/toolchains`; no son necesarios para utilizar el APK ni sustituyen la instalación de Android Studio en Windows. Inspeccionar el setup antes de ejecutarlo. Con esas herramientas cloud ya presentes, puede usarse:
-
-```sh
-python scripts/android_cloud.py :app:assembleRelease :app:testReleaseUnitTest :app:lintRelease
-```
-
-## Datos locales y configuración de Gemini
-
-En Android, perfil, ajustes, índice y chats se almacenan en `getFilesDir()/GenshinChat`, con rutas limitadas, UUIDv4, operaciones serializadas y escrituras `AtomicFile`. Los directorios de conversaciones están separados por personaje; cada conversación tiene su propio JSON. Los historiales no tienen cifrado adicional de contenido y dependen del sandbox y del sistema del dispositivo. No hay sincronización ni servidor propio.
-
-La configuración de la API Key se realiza **dentro de Ajustes de la app**, una vez completadas las verificaciones y con un APK firmado adecuadamente. La clave introducida transita brevemente por el campo JavaScript y el puente, se cifra con Android Keystore/AES-GCM en `noBackupFilesDir` y se utiliza nativamente en una cabecera HTTPS. No debe escribirse en el código, `.env`, Git, logs, chat con agentes ni archivos de firma.
-
-Guardar/reemplazar/borrar la clave no debe borrar conversaciones. Borrar localmente no revoca la clave en Google ni cancela una solicitud que ya la haya recuperado. Borrar datos o desinstalar puede eliminar irreversiblemente el historial; no existe exportación ni recuperación remota implementada.
-
-Google recibe los mensajes y contexto reciente enviados, el nombre para conversar y las instrucciones de personaje/modo. Las condiciones de procesamiento, cuotas y posibles costes dependen del proyecto del propietario. La app puede mostrar interfaz e historial local sin Gemini; enviar y comprobar conexión requieren Internet.
-
-Compatibilidad declarada: minSdk 24, target 36 y WebView mínimo 111. No equivale a haber probado cada versión, fabricante o tablet. Mantener Android/WebView con parches vigentes. Root, depuración y un dispositivo comprometido conservan riesgos.
-
-## Documentación
-
-- [Guía de documentos](docs/README.md): distingue la revisión actual de los informes históricos y evidencias locales.
-- [Resultados de correcciones de fase 3](docs/SECURITY_REMEDIATION_RESULTS.md): estados de GC-01 a GC-05, pruebas, límites y firma.
-- [Auditoría de fase 2](SECURITY_AUDIT.md) y [plan de correcciones](docs/SECURITY_REMEDIATION_PLAN.md): preservados como antecedentes.
-- [Arquitectura](ARCHITECTURE.md), [personalidades](docs/PERSONALIDADES.md), [proveedor Gemini](docs/PROVIDER.md) y [atribuciones](THIRD_PARTY_NOTICES.md).
-
-Este repositorio sirve para alojamiento privado y desarrollo posterior. No implica aprobación para distribuir la aplicación, instalarla con credenciales personales ni activar servicios públicos.
+Genshin Chat y YAIChat son proyectos no oficiales, sin afiliación con HoYoverse. Los personajes y las ilustraciones de Genshin Impact pertenecen a sus titulares. El repositorio conserva los avisos de terceros y las licencias de DM Sans, Lora y SQLCipher. La licencia general del código queda por confirmar. La distribución fuera del repositorio privado requiere revisar los derechos sobre los recursos. [Atribuciones](THIRD_PARTY_NOTICES.md) · [Textos de licencia](licenses/)

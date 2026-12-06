@@ -2,11 +2,13 @@
 
 **Alpha 01 · Your AI Chat · Your AI. Your space.**
 
+> Registro de la implementación y validación iniciales. La distribución posterior se documenta en el [centro de APK](../releases/README.md).
+
 La rama local `feat/yaichat-v2-foundation` parte de `207ed3dcad2e7655f97a9a80a777e3109798d8bd`. Las referencias locales y remotas de V1 se conservaron. Los cambios de esta fase están en la rama de desarrollo.
 
 ## Instalación experimental
 
-El APK `YAIChat-V2-Alpha-01.apk` se entrega fuera del repositorio. Pesa 16.710.419 bytes y su SHA-256 es `327b9c2d8baa1e847e6fa68ecda882ded252dc42d82a1733a4ec646946040320`. Etiqueta **YAIChat**, versión `2.0.0-alpha.01`, código `1`, paquete `dev.genshinchat.personal.yai.alpha`. Requiere Android API 24 como mínimo y WebView 111 o posterior. Se firma con la clave debug de compilación, independiente de cualquier decisión de firma de producción. La variante release está deshabilitada en esta rama para evitar que se empaquete V2 con el identificador de V1.
+En la entrega inicial, el APK `YAIChat-V2-Alpha-01.apk` se entregó fuera del repositorio. Pesa 16.710.419 bytes y su SHA-256 es `327b9c2d8baa1e847e6fa68ecda882ded252dc42d82a1733a4ec646946040320`. Etiqueta **YAIChat**, versión `2.0.0-alpha.01`, código `1`, paquete `dev.genshinchat.personal.yai.alpha`. Requiere Android API 24 como mínimo y WebView 111 o posterior. Se firma con la clave debug de compilación, independiente de cualquier decisión de firma de producción. La variante release está deshabilitada en esta rama para evitar que se empaquete V2 con el identificador de V1.
 
 En un dispositivo de pruebas autorizado, comprueba que esté disponible con `adb devices` y ejecuta `adb install YAIChat-V2-Alpha-01.apk`. Abre **YAIChat** desde el lanzador. Android instala la Alpha como aplicación distinta de Genshin Chat. Los datos empiezan vacíos, salvo los tres personajes originales. Inicia el perfil, crea un personaje desde Inicio, añade un recuerdo y abre conversaciones separadas. Ajustes muestra la gestión independiente de claves y modelos. Las integraciones reales requieren una clave personal y aprobación específica para probarla.
 
@@ -21,7 +23,7 @@ cd android
 
 La aplicación compilada queda en `android/app/build/outputs/apk/debug/app-debug.apk`. En Cloud, el helper `python scripts/android_cloud.py` admite las mismas tareas y configura JDK, SDK y confianza del proxy de compilación. El requisito de TLS en la aplicación queda separado del proxy de Gradle.
 
-Licencias de los componentes SQLCipher que acompañan esta entrega. [SQLCipher 4.21.0](../licenses/SQLCipher-4.21.0-LICENSE.txt) · [SQLCipher para Android 4.21.0](../licenses/SQLCipher-Android-4.21.0-LICENSE.txt)
+Licencias de los componentes SQLCipher que acompañan esta entrega. [SQLCipher 4.21.0](../../licenses/SQLCipher-4.21.0-LICENSE.txt) · [SQLCipher para Android 4.21.0](../../licenses/SQLCipher-Android-4.21.0-LICENSE.txt)
 
 ## Funcionalidad implementada
 
@@ -30,7 +32,7 @@ Licencias de los componentes SQLCipher que acompañan esta entrega. [SQLCipher 4
 - Persistencia SQLCipher, perfil y ajustes, transacciones y claves foráneas. CRUD de personajes y recuerdos manuales. Selector oficial de fotos y miniaturas locales cifradas. Importador transaccional de una copia preparada de V1, disponible como componente nativo de pruebas.
 - Contexto común y limitado, con personalidad, definición y recuerdos separados del historial. La memoria asistida queda para otra fase.
 
-[Arquitectura multiproveedor y relaciones](YAICHAT_V2_ARQUITECTURA.md) · [Esquema relacional SQL](../android/app/src/main/assets/yaichat/schema-1.sql)
+[Arquitectura multiproveedor y relaciones](../architecture/YAICHAT_V2_ARQUITECTURA.md) · [Esquema relacional SQL](../../android/app/src/main/assets/yaichat/schema-1.sql)
 
 ## Evidencia de validación
 

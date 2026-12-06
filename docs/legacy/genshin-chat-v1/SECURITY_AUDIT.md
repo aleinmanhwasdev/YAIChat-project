@@ -31,11 +31,11 @@ Se revisaron directamente:
 - Implementación instalada de Capacitor 8.6.0: origen del puente, alternativa antigua de `JavascriptInterface`, navegación, servidor local, registro de plugins, HTTP nativo y logging.
 - Manifest y configuraciones **extraídos del APK**, firma, recursos web, archivos empaquetados y búsquedas de patrones de secretos.
 
-Artefacto examinado: [APK original de esta revisión](artifacts/personalidades-r2/genshin-chat-0.0.1-personalidades.2-debug.apk).
+Artefacto examinado: APK original de esta revisión (`artifacts/personalidades-r2/genshin-chat-0.0.1-personalidades.2-debug.apk`).
 
 SHA-256: `598ddfaeea8ca8589160411845ec17cec92cc69bb456ceab8766be72275c20e5`.
 
-Los 107 archivos del código inicial se inventariaron con SHA-256 en [source-baseline.json](artifacts/security-audit/source-baseline.json); coinciden con el ZIP de fuentes de la revisión. No había un commit local que sirviera de identificador inmutable. Los recursos web del APK coinciden byte por byte con los correspondientes archivos de `dist`. Esto no constituye una reconstrucción binaria reproducible ni una revisión exhaustiva de cada instrucción DEX.
+Los 107 archivos del código inicial se inventariaron con SHA-256 en source-baseline.json (`artifacts/security-audit/source-baseline.json`); coinciden con el ZIP de fuentes de la revisión. No había un commit local que sirviera de identificador inmutable. Los recursos web del APK coinciden byte por byte con los correspondientes archivos de `dist`. Esto no constituye una reconstrucción binaria reproducible ni una revisión exhaustiva de cada instrucción DEX.
 
 Método: revisión nueva basada en amenazas y evidencia, tomando como referencia las áreas relevantes de OWASP MASVS — STORAGE, CRYPTO, NETWORK, PLATFORM, CODE y PRIVACY. No es una certificación MASVS ni una auditoría de un tercero distinto. Se consideraron respuestas del modelo no confiables, manipulación de archivos, exposición local por depuración, dispositivos con un WebView antiguo y cadena de suministro. Root, un sistema comprometido o JavaScript ya comprometido se identifican como precondiciones, no como exploits descubiertos.
 
@@ -61,7 +61,7 @@ Método: revisión nueva basada en amenazas y evidencia, tomando como referencia
 
 Los informes anteriores fueron referencias, no resultados nuevos. Las 10 pruebas de navegador de la fase anterior no se contabilizan como reejecutadas aquí. El primer intento del nuevo harness JVM falló por un error del propio mock de protocolos URL durante la inicialización criptográfica de Java; se corrigió exclusivamente el harness y luego se completaron sus 49 aserciones.
 
-Evidencias: [directorio de resultados](artifacts/security-audit/), [pruebas unitarias nuevas](tests/unit/security-audit.test.ts), [pruebas de navegador](tests/e2e/security-audit.spec.ts), [harness JVM](tests/security/native/dev/genshinchat/personal/SecurityHarness.java), [prueba Android pendiente](android/app/src/androidTest/java/dev/genshinchat/personal/CredentialLifecycleAuditTest.java).
+Evidencias: directorio de resultados (`artifacts/security-audit/`), [pruebas unitarias nuevas](../../../tests/unit/security-audit.test.ts), [pruebas de navegador](../../../tests/e2e/security-audit.spec.ts), [harness JVM](../../../tests/security/native/dev/genshinchat/personal/SecurityHarness.java), [prueba Android pendiente](../../../android/app/src/androidTest/java/dev/genshinchat/personal/CredentialLifecycleAuditTest.java).
 
 Las pruebas del transporte simulado verificaron cabeceras, URL, ausencia de clave en el cuerpo, timeouts, errores 301/302/307/308/400/401/403/404/408/429/500/504, no seguimiento de redirecciones, no reintento automático, lectura limitada y bloqueo de nuevas peticiones después del borrado. También documentan que borrar durante una solicitud ya iniciada no cancela su copia de la clave.
 
@@ -77,7 +77,7 @@ Las pruebas del transporte simulado verificaron cabeceras, URL, ausencia de clav
 
 ### GC-01 — APK depurable
 
-**Componente:** `android/app/build.gradle`, APK entregado y [manifest extraído](artifacts/security-audit/apk-manifest.txt).
+**Componente:** `android/app/build.gradle`, APK entregado y manifest extraído (`artifacts/security-audit/apk-manifest.txt`).
 
 **Descripción y evidencia:** el manifest empaquetado contiene `android:debuggable=(type 0x12)0xffffffff`. `apksigner` identifica `CN=Android Debug`. `webContentsDebuggingEnabled=false` desactiva DevTools del WebView, pero no revierte el indicador Android del proceso.
 
@@ -91,11 +91,11 @@ Las pruebas del transporte simulado verificaron cabeceras, URL, ausencia de clav
 
 ### GC-02 — Exclusión `root` insuficiente para la transferencia
 
-**Componente:** `android/app/src/main/res/xml/data_extraction_rules.xml`; [reglas del APK](artifacts/security-audit/apk-backup-rules.txt).
+**Componente:** `android/app/src/main/res/xml/data_extraction_rules.xml`; reglas del APK (`artifacts/security-audit/apk-backup-rules.txt`).
 
 **Descripción y evidencia:** tanto `cloud-backup` como `device-transfer` contienen únicamente `<exclude domain="root" path="." />`. La implementación AOSP de `BackupAgent` recorre `root`, `file`, `database`, `sharedpref` y los dominios de almacenamiento protegido del dispositivo por separado. `manifestExcludesContainFilePath` compara las rutas canónicas por igualdad: excluir la raíz no excluye automáticamente la entrada separada de `files`.
 
-Fuentes inspeccionadas: [BackupAgent de AOSP](https://github.com/aosp-mirror/platform_frameworks_base/blob/master/core/java/android/app/backup/BackupAgent.java), métodos `onFullBackup`, `applyXmlFiltersAndDoFullBackupForDomain` y `manifestExcludesContainFilePath`; [FullBackup](https://github.com/aosp-mirror/platform_frameworks_base/blob/master/core/java/android/app/backup/FullBackup.java). Se guardaron copias locales y [un análisis de las reglas](artifacts/security-audit/backup-rule-analysis.json). Es evidencia estática de la omisión, no una transferencia ejecutada.
+Fuentes inspeccionadas: [BackupAgent de AOSP](https://github.com/aosp-mirror/platform_frameworks_base/blob/master/core/java/android/app/backup/BackupAgent.java), métodos `onFullBackup`, `applyXmlFiltersAndDoFullBackupForDomain` y `manifestExcludesContainFilePath`; [FullBackup](https://github.com/aosp-mirror/platform_frameworks_base/blob/master/core/java/android/app/backup/FullBackup.java). Se guardaron copias locales y un análisis de las reglas (`artifacts/security-audit/backup-rule-analysis.json`). Es evidencia estática de la omisión, no una transferencia ejecutada.
 
 **Condiciones de explotación/exposición:** transporte de transferencia entre dispositivos que aplique `dataExtractionRules` y no respete `allowBackup=false` de la misma forma que el respaldo en nube. La diferencia depende del fabricante y versión. No se confirmó una copia efectiva en un dispositivo.
 
@@ -129,7 +129,7 @@ Fuentes inspeccionadas: [BackupAgent de AOSP](https://github.com/aosp-mirror/pla
 
 ### GC-04 — Minimatch: consumo excesivo con patrones especiales
 
-**Componente:** Minimatch 10.2.6, transitivo de ESLint y typescript-eslint; [resultado completo npm](artifacts/security-audit/pnpm-audit.json).
+**Componente:** Minimatch 10.2.6, transitivo de ESLint y typescript-eslint; resultado completo npm (`artifacts/security-audit/pnpm-audit.json`).
 
 **Descripción/evidencia:** [GHSA-g3hv-75wg-m249](https://github.com/advisories/GHSA-g3hv-75wg-m249) describe amplificación de patrones con `optimizationLevel >= 2`. La versión instalada está en el rango afectado; la base consultada indica corrección en 11.0.1.
 
@@ -210,7 +210,7 @@ En WebViews compatibles el listener del puente restringe el origen y el marco pr
 
 **Dependencias.** Versiones principales resueltas: React 19.2.4, Capacitor Android/Core 8.6.0, App 8.1.2, react-markdown 10.1.0, remark-gfm 4.0.1; Vite 8.0.5, Vitest 4.1.12, ESLint 10.14.0. Android: AGP 8.13.0, Gradle 8.14.3, AndroidX Core 1.17.0, WebKit 1.14.0, AppCompat 1.7.1, Cordova framework 14.0.1, Kotlin stdlib 2.0.21. El JSON `org.json:json:20260814` se usa en tests JVM, no como dependencia propia de producción.
 
-El inventario completo está en [maven-runtime-inventory.json](artifacts/security-audit/maven-runtime-inventory.json). La consulta OSV fue **bloqueada por la política de red, HTTP CONNECT 403**; no se eludió. Una búsqueda puntual en GitHub Advisory Database para `org.apache.cordova:framework` no devolvió resultados; eso no acredita que las 50 coordenadas estén libres de vulnerabilidades. La revisión de CVE de Android/Maven queda incompleta y debe ampliarse con una base accesible. No se subió el APK ni código privado a ningún analizador.
+El inventario completo está en maven-runtime-inventory.json (`artifacts/security-audit/maven-runtime-inventory.json`). La consulta OSV fue **bloqueada por la política de red, HTTP CONNECT 403**; no se eludió. Una búsqueda puntual en GitHub Advisory Database para `org.apache.cordova:framework` no devolvió resultados; eso no acredita que las 50 coordenadas estén libres de vulnerabilidades. La revisión de CVE de Android/Maven queda incompleta y debe ampliarse con una base accesible. No se subió el APK ni código privado a ningún analizador.
 
 **Scripts del entorno.** `setup_cloud.py` fue inspeccionado y **no se ejecutó**. Descarga Temurin desde la publicación oficial de Adoptium en GitHub y herramientas Android desde `dl.google.com`, por HTTPS. Verifica SHA-256 del JDK contra el checksum descargado del mismo proveedor; el SDK usa el SHA-1 fijo publicado para ese artefacto. Son comprobaciones de integridad, no una cadena independiente de autenticidad: conviene fijar también SHA-256 del SDK y del JDK en configuración revisada. Las herramientas ya existentes se aceptan por presencia de archivos, sin revalidación completa.
 
@@ -239,7 +239,7 @@ Estas limitaciones impiden dar por cumplidos todos los criterios de aprobación 
 
 ## I. Recomendaciones priorizadas
 
-Se preparó un [plan de correcciones para el siguiente agente](docs/SECURITY_REMEDIATION_PLAN.md), con archivos afectados, orden de trabajo, criterios de cierre y precauciones de firma/datos. Es documentación de trabajo futuro; no se aplicaron sus propuestas.
+Se preparó un [plan de correcciones para el siguiente agente](SECURITY_REMEDIATION_PLAN.md), con archivos afectados, orden de trabajo, criterios de cierre y precauciones de firma/datos. Es documentación de trabajo futuro; no se aplicaron sus propuestas.
 
 **Antes de recomendar el APK con una clave personal:**
 
