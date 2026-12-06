@@ -2,6 +2,13 @@
 
 Las versiones se identifican con el nombre registrado en sus informes, commits o etiquetas. Los resultados corresponden al alcance de cada revisión.
 
+## Transición del repositorio a YAIChat
+
+- **Agregado.** Presentación de YAIChat, hoja de ruta, registro de cambios y centro de APK con datos verificables de Alpha 01.
+- **Modificado.** La documentación vigente de V2 se organiza por arquitectura, datos, seguridad, desarrollo, pruebas y distribución. Se incorporó el informe original de Fase 1.
+- **Historial.** El estado original de Genshin Chat V1 se preservó en la rama histórica. Su documentación y sus informes de auditoría y remediación también se consultan en el archivo documental. [Rama histórica](https://github.com/aleinmanhwasdev/genshin-chat-project-0.0.1/tree/legacy/genshin-chat-v1) · [Archivo V1](docs/legacy/genshin-chat-v1/DOCUMENTATION.md)
+- **Distribución.** La APK de Alpha 01 sigue disponible desde su rama de entrega y conserva su firma y SHA-256. [Índice de APK](docs/releases/README.md)
+
 ## YAIChat V2 Alpha 01 · Android 2.0.0-alpha.01
 
 Fundamentos en `720f717`. [Commit de compilación](https://github.com/aleinmanhwasdev/genshin-chat-project-0.0.1/commit/720f7176afd995fc9b77d47c50b0caa6d8107339) · [Informe de Fase 2](docs/development/YAICHAT_V2_FASE_2.md)
