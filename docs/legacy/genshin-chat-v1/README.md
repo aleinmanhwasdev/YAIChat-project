@@ -10,7 +10,7 @@ Versión Android: **0.0.1-seguridad.3**, `versionCode=3`, paquete `dev.genshinch
 
 El artefacto de referencia es `genshin-chat-0.0.1-seguridad.3-release-unsigned.apk`: una compilación **release sin firmar**, con depuración nativa y del WebView desactivadas. **No puede instalarse normalmente en Android hasta firmarse.** No es una distribución definitiva aprobada.
 
-La pre-release de referencia se identifica con la etiqueta `v0.0.1-seguridad.3-unsigned`. Los artefactos descargables, cuando estén disponibles, se encuentran en [Releases del repositorio](https://github.com/aleinmanhwasdev/genshin-chat-project-0.0.1/releases), accesibles únicamente a las cuentas autorizadas por GitHub en el repositorio privado.
+La pre-release de referencia se identifica con la etiqueta `v0.0.1-seguridad.3-unsigned`. Los artefactos descargables, cuando estén disponibles, se encuentran en [Releases del repositorio](https://github.com/aleinmanhwasdev/YAIChat-project/releases), accesibles únicamente a las cuentas autorizadas por GitHub en el repositorio privado.
 
 | Archivo | Tamaño | SHA-256 |
 | --- | --- | --- |

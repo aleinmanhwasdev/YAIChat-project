@@ -8,7 +8,7 @@ YAIChat es una aplicación personal de chat para Android. Puedes crear personaje
 
 ## Descargar Alpha 01
 
-**APK de desarrollo** · Android 7.0 (API 24) o posterior · WebView 111 o posterior. La descarga requiere acceso a este repositorio privado. El archivo original está en la rama de entrega. [Descargar YAIChat-V2-Alpha-01.apk](https://github.com/aleinmanhwasdev/genshin-chat-project-0.0.1/raw/676665bc861b275fd73ffee20b3e1dc3f6a57f33/artifacts/YAIChat-V2-Alpha-01.apk) · [Ver APK en GitHub](https://github.com/aleinmanhwasdev/genshin-chat-project-0.0.1/blob/676665bc861b275fd73ffee20b3e1dc3f6a57f33/artifacts/YAIChat-V2-Alpha-01.apk) · [Ficha, tamaño y SHA-256](docs/releases/README.md#yaichat-v2--alpha-01)
+**APK de desarrollo** · Android 7.0 (API 24) o posterior · WebView 111 o posterior. La descarga requiere acceso a este repositorio privado. El archivo original está en la rama de entrega. [Descargar YAIChat-V2-Alpha-01.apk](https://github.com/aleinmanhwasdev/YAIChat-project/raw/676665bc861b275fd73ffee20b3e1dc3f6a57f33/artifacts/YAIChat-V2-Alpha-01.apk) · [Ver APK en GitHub](https://github.com/aleinmanhwasdev/YAIChat-project/blob/676665bc861b275fd73ffee20b3e1dc3f6a57f33/artifacts/YAIChat-V2-Alpha-01.apk) · [Ficha, tamaño y SHA-256](docs/releases/README.md#yaichat-v2--alpha-01)
 
 Verifica el SHA-256 antes de instalar. En un dispositivo de prueba, abre el APK o ejecuta el comando siguiente. Después, abre **YAIChat** desde el lanzador. El paquete experimental `dev.genshinchat.personal.yai.alpha` puede convivir con Genshin Chat V1.
 
@@ -18,7 +18,7 @@ adb install YAIChat-V2-Alpha-01.apk
 
 ## De Genshin Chat a YAIChat
 
-Genshin Chat comenzó como un proyecto de fans para conversar con Varesa, Yae Miko y Raiden Shogun mediante Gemini. YAIChat conserva los personajes originales y sus modos de conversación. La evolución amplía la elección de proveedores y permite personalizar personajes, asignarles recuerdos y gestionar historiales y fotos en el dispositivo. La protección nativa de las credenciales y el almacenamiento cifrado dan al usuario más control sobre sus datos. [Genshin Chat V1](https://github.com/aleinmanhwasdev/genshin-chat-project-0.0.1/tree/legacy/genshin-chat-v1) · [Archivo técnico de V1](docs/legacy/genshin-chat-v1/DOCUMENTATION.md)
+Genshin Chat comenzó como un proyecto de fans para conversar con Varesa, Yae Miko y Raiden Shogun mediante Gemini. YAIChat conserva los personajes originales y sus modos de conversación. La evolución amplía la elección de proveedores y permite personalizar personajes, asignarles recuerdos y gestionar historiales y fotos en el dispositivo. La protección nativa de las credenciales y el almacenamiento cifrado dan al usuario más control sobre sus datos. [Genshin Chat V1](https://github.com/aleinmanhwasdev/YAIChat-project/tree/legacy/genshin-chat-v1) · [Archivo técnico de V1](docs/legacy/genshin-chat-v1/DOCUMENTATION.md)
 
 ## Proveedores de IA
 

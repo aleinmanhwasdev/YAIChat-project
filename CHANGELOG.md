@@ -6,12 +6,12 @@ Las versiones se identifican con el nombre registrado en sus informes, commits o
 
 - **Agregado.** Presentación de YAIChat, hoja de ruta, registro de cambios y centro de APK con datos verificables de Alpha 01.
 - **Modificado.** La documentación vigente de V2 se organiza por arquitectura, datos, seguridad, desarrollo, pruebas y distribución. Se incorporó el informe original de Fase 1.
-- **Historial.** El estado original de Genshin Chat V1 se preservó en la rama histórica. Su documentación y sus informes de auditoría y remediación también se consultan en el archivo documental. [Rama histórica](https://github.com/aleinmanhwasdev/genshin-chat-project-0.0.1/tree/legacy/genshin-chat-v1) · [Archivo V1](docs/legacy/genshin-chat-v1/DOCUMENTATION.md)
+- **Historial.** El estado original de Genshin Chat V1 se preservó en la rama histórica. Su documentación y sus informes de auditoría y remediación también se consultan en el archivo documental. [Rama histórica](https://github.com/aleinmanhwasdev/YAIChat-project/tree/legacy/genshin-chat-v1) · [Archivo V1](docs/legacy/genshin-chat-v1/DOCUMENTATION.md)
 - **Distribución.** La APK de Alpha 01 sigue disponible desde su rama de entrega y conserva su firma y SHA-256. [Índice de APK](docs/releases/README.md)
 
 ## YAIChat V2 Alpha 01 · Android 2.0.0-alpha.01
 
-Fundamentos en `720f717`. [Commit de compilación](https://github.com/aleinmanhwasdev/genshin-chat-project-0.0.1/commit/720f7176afd995fc9b77d47c50b0caa6d8107339) · [Informe de Fase 2](docs/development/YAICHAT_V2_FASE_2.md)
+Fundamentos en `720f717`. [Commit de compilación](https://github.com/aleinmanhwasdev/YAIChat-project/commit/720f7176afd995fc9b77d47c50b0caa6d8107339) · [Informe de Fase 2](docs/development/YAICHAT_V2_FASE_2.md)
 
 | Categoría | Cambios |
 | --- | --- |
@@ -24,7 +24,7 @@ Fundamentos en `720f717`. [Commit de compilación](https://github.com/aleinmanhw
 
 ## Genshin Chat 0.0.1-seguridad.3
 
-Referencia histórica en `207ed3d`. [Etiqueta](https://github.com/aleinmanhwasdev/genshin-chat-project-0.0.1/tree/v0.0.1-seguridad.3-unsigned) · [Resultados originales](docs/legacy/genshin-chat-v1/SECURITY_REMEDIATION_RESULTS.md)
+Referencia histórica en `207ed3d`. [Etiqueta](https://github.com/aleinmanhwasdev/YAIChat-project/tree/v0.0.1-seguridad.3-unsigned) · [Resultados originales](docs/legacy/genshin-chat-v1/SECURITY_REMEDIATION_RESULTS.md)
 
 | Categoría | Cambios |
 | --- | --- |
